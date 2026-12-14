@@ -70,6 +70,7 @@
       "heroEyebrow": "Pakistan’s No. 1 Copper Manufacturer",
       "heroTitle": "Copper Works",
       "heroDate": "Since 1976",
+      "heroPlace": "Gujranwala, Pakistan",
       "heroLead": "At Noshad Metal Works in Gujranwala, Pakistan, we make copper wire, strip, bus bars and ingots. Our laboratory checks every material we produce.",
       "heroCtaPrimary": "Explore products",
       "heroCtaSecondary": "Request a quote",
@@ -81,6 +82,8 @@
       "productsTitle": "Six forms of copper.",
       "productsCta": "View the catalogue",
       "marqueeLabel": "Our copper runs inside",
+      "processTitle": "How we make copper products.",
+      "processCta": "Explore manufacturing",
       "qualityEyebrow": "Quality",
       "qualityTitle": "Quality first. Always.",
       "qualityBody": "Every material we produce is regularly checked in our own laboratory.",
@@ -175,26 +178,36 @@
         {
           "key": "furnace",
           "title": "Furnace",
+          "image": "copper-furnace",
+          "summary": "Furnace heat brings copper into its liquid state, ready for casting.",
           "basis": "Copper Furnace is listed in the old catalogue."
         },
         {
           "key": "ingot",
           "title": "Ingot",
+          "image": "copper-ingot",
+          "summary": "Molten copper takes the shape of the mould. Once cool, the solid ingot can be stored or processed further.",
           "basis": "Copper Ingot is listed in the old catalogue."
         },
         {
           "key": "drawing",
           "title": "Wire & strip",
+          "image": "ribbon",
+          "summary": "Drawing reduces wire to the required diameter. Rolling produces flat strip with a specified width and thickness.",
           "basis": "Copper wire and bare copper strip are core products."
         },
         {
           "key": "enameling",
           "title": "Enameled wire",
+          "image": "enameled-copper-wire",
+          "summary": "A thin layer of enamel insulates each turn of wire inside motors and transformers.",
           "basis": "Enameled copper wire is a core product."
         },
         {
           "key": "lab",
           "title": "Laboratory",
+          "image": "lab",
+          "summary": "Our in-house laboratory regularly checks the materials we produce in Gujranwala.",
           "basis": "All materials produced regularly checked in our laboratory."
         }
       ],

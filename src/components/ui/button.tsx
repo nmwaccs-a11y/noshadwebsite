@@ -22,14 +22,14 @@ export function ButtonLink({
   external,
   download,
 }: Props) {
-  const cls = `group relative inline-flex h-14 items-center gap-3 overflow-hidden rounded-full px-7 text-[15px] font-medium transition-colors duration-500 ease-metal ${
+  const cls = `action-pill group relative inline-flex h-14 items-center gap-3 overflow-hidden rounded-full px-7 text-[15px] font-medium transition-colors duration-500 ease-metal ${
     variant === "solid"
       ? "bg-copper text-ink hover:bg-copper-hot"
       : "border border-ash/30 text-ash hover:border-copper hover:text-copper"
   }`;
   const inner = (
     <>
-      <span>{children}</span>
+      <span className="pill-label">{children}</span>
       {download ? (
         <span aria-hidden className="relative block size-4 overflow-hidden">
           <ArrowDown className="absolute inset-0 size-4 transition-transform duration-500 ease-metal group-hover:translate-y-4" />

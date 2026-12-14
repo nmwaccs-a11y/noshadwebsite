@@ -15,9 +15,12 @@ let landing: string | null = null;
 let navigated = false;
 
 /**
- * Scroll reveal for anything marked `data-reveal` (cards, list rows, contact
- * details). Mounted once in the root layout. Elements rise and fade in once,
- * when they enter the viewport; `style={{"--ri": n}}` staggers siblings.
+ * Fallback scroll reveal for anything marked `data-reveal` (cards, list rows,
+ * contact details), for browsers without CSS scroll-driven animations. Where
+ * those exist, globals.css ("Scroll-linked text") scrubs the same elements
+ * with the scroll instead, and this does nothing.
+ * Mounted once in the root layout. Elements rise and fade in once, when they
+ * enter the viewport; `style={{"--ri": n}}` staggers siblings.
  *
  * It only uses the Web Animations API and never writes attributes, so it can
  * run before React has hydrated the page without causing mismatches.
@@ -30,6 +33,7 @@ export function ScrollReveal() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (CSS.supports("animation-timeline: view()")) return;
     landing ??= pathname;
     if (pathname !== landing) navigated = true;
     // On the landing page, leave what is already on screen alone.

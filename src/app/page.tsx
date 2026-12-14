@@ -1,5 +1,6 @@
 import { PageShell } from "@/components/page-shell";
 import { HomeHero } from "@/components/sections/home/hero";
+import { HomeProcess } from "@/components/sections/home/home-process";
 import { HomeStory } from "@/components/sections/home/story";
 import { ProductReel } from "@/components/sections/home/product-reel";
 import { HomeQuality, HomeFacts, InstitutionQuote } from "@/components/sections/home/quality-facts";
@@ -14,10 +15,11 @@ export default function HomePage() {
   return (
     <PageShell>
       <HomeHero />
-      <WireLine className="!h-[clamp(48px,6vw,100px)]" />
+      <WireLine />
       <HomeStory />
       <ProductReel />
       <Marquee items={applications} label={site.home.marqueeLabel} />
+      <HomeProcess />
       <HomeQuality />
       <HomeFacts />
       <WireLine flip />

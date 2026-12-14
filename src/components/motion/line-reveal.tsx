@@ -5,7 +5,11 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 
 type Props = { children: ReactNode; as?: ElementType; className?: string };
 
-/** Paragraph that reveals line by line as it scrolls into view. */
+/**
+ * Paragraph whose lines rise out of their masks in step with the scroll
+ * (scrubbed, so the motion follows the reader both ways). The ranges are
+ * clamped, so text near the end of a page still finishes.
+ */
 export function LineReveal({ children, as: Tag = "p", className }: Props) {
   const ref = useRef<HTMLElement>(null);
 
@@ -19,10 +23,15 @@ export function LineReveal({ children, as: Tag = "p", className }: Props) {
           autoSplit: true,
           onSplit: (self) =>
             gsap.from(self.lines, {
-              yPercent: 110,
-              duration: 1.1,
-              stagger: 0.08,
-              scrollTrigger: { trigger: ref.current, start: "top 88%", once: true },
+              yPercent: 115,
+              ease: "none",
+              stagger: 0.12,
+              scrollTrigger: {
+                trigger: ref.current,
+                start: "clamp(top bottom)",
+                end: "clamp(top 50%)",
+                scrub: 0.5,
+              },
             }),
         });
       });
@@ -31,7 +40,7 @@ export function LineReveal({ children, as: Tag = "p", className }: Props) {
   );
 
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} className={className} data-lines="">
       {children}
     </Tag>
   );

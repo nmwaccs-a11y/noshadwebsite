@@ -7,7 +7,7 @@ import { site } from "@/lib/content";
 export function HomeStory() {
   const h = site.home;
   return (
-    <section className="origin-scene" aria-labelledby="origin-heading">
+    <section id="our-story" className="origin-scene" aria-labelledby="origin-heading">
       <TransitionLink
         href="/about"
         aria-label={h.storyCta}
