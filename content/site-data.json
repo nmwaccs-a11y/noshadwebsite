@@ -1,0 +1,817 @@
+{
+  "_about": {
+    "description": "Single source of truth for all site content. Scraped from https://noshadgroup.com.pk/ on 2026-12-13. Every text field keeps the original wording in `original` and the proposed premium copy in `rewrite`. Facts in rewrites must match originals exactly. Values marked NEEDS_CLIENT_INPUT are placeholders, never invented content. See CONTENT_AUDIT.md.",
+    "scrapedFrom": "https://noshadgroup.com.pk/",
+    "scrapedOn": "2026-12-13",
+    "rewriteStatus": "draft — awaiting client approval",
+    "imagePolicy": "Per client direction (2026-12-13), no images from the old website are used. Visuals are procedural 3D, SVG line drawings and typography. Old image filenames are kept below only for reference in the audit."
+  },
+  "site": {
+    "settings": {
+      "siteUrl": "https://noshadgroup.com.pk",
+      "showPlaceholders": true,
+      "_showPlaceholdersNote": "Set to false at launch to hide every 'Content pending' block instead of showing it.",
+      "whatsapp": {
+        "number": "923213700000",
+        "confirmed": false,
+        "_note": "Uses the mobile number from the old site. NEEDS CLIENT CONFIRMATION that it is on WhatsApp."
+      },
+      "defaultLocale": "en"
+    },
+    "nav": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Our Story",
+        "href": "/about"
+      },
+      {
+        "label": "Products",
+        "href": "/products"
+      },
+      {
+        "label": "Manufacturing",
+        "href": "/manufacturing"
+      },
+      {
+        "label": "Services",
+        "href": "/services"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "navSecondary": [
+      {
+        "label": "CEO Message",
+        "href": "/about/ceo-message"
+      },
+      {
+        "label": "Our Team",
+        "href": "/about/team"
+      }
+    ],
+    "intro": {
+      "line": "Since 1976",
+      "skip": "Skip intro"
+    },
+    "home": {
+      "meta": {
+        "title": "Noshad Group — Copper manufacturers since 1976",
+        "description": "Noshad Group of Companies, Gujranwala, Pakistan: enameled copper wire, bare copper strip, copper bus bars, copper wire and copper ingots, made since 1976 and checked in our own laboratory."
+      },
+      "heroEyebrow": "Noshad Group of Companies · Gujranwala, Pakistan",
+      "heroTitle": "Copper Works",
+      "heroDate": "Since 1976",
+      "heroLead": "We manufacture copper wire, strip, bus bars and ingots in Gujranwala, Pakistan. Our laboratory checks every material we produce.",
+      "heroCtaPrimary": "Explore products",
+      "heroCtaSecondary": "Request a quote",
+      "storyEyebrow": "Our story",
+      "storyTitle": "It began in 1976 as a small firm.",
+      "storyBody": "Noshad Metal Works was incorporated in 1995. From the very beginning until now, it has devoted itself to researching and manufacturing enameled copper wire and bare copper strip.",
+      "storyCta": "Read our story",
+      "productsEyebrow": "The range",
+      "productsTitle": "Six forms of copper.",
+      "productsCta": "View the catalogue",
+      "marqueeLabel": "Our copper runs inside",
+      "qualityEyebrow": "Quality",
+      "qualityTitle": "Quality first. Always.",
+      "qualityBody": "Every material we produce is regularly checked in our own laboratory.",
+      "qualityCta": "Manufacturing & quality",
+      "factsTitle": "The record",
+      "institutionQuote": "Built as an institution, not around individuals."
+    },
+    "about": {
+      "meta": {
+        "title": "Our Story",
+        "description": "From a small firm in 1976 to Noshad Group of Companies: the story of Noshad Metal Works (Pvt) Ltd, Gujranwala."
+      },
+      "title": "Our story",
+      "lead": "Five decades of one craft: copper.",
+      "timelineTitle": "From 1976 to today",
+      "timelineHint": "Drag to travel through time",
+      "timeline": [
+        {
+          "year": "1976",
+          "title": "Founded as a small firm",
+          "body": "Noshad Metal Works begins as a small firm.",
+          "source": "profile.php"
+        },
+        {
+          "year": "1995",
+          "title": "Incorporated",
+          "body": "The company is incorporated as Noshad Metal Works (Pvt) Ltd.",
+          "source": "profile.php"
+        },
+        {
+          "year": "Today",
+          "title": "Noshad Group of Companies",
+          "body": "A modern enterprise manufacturing enameled copper wire, bare copper strip, bus bars, wire and ingots, with its own laboratory.",
+          "source": "profile.php, products.php"
+        }
+      ],
+      "timelinePending": "Further milestones (new plants, product launches, certifications)",
+      "applicationsTitle": "What our copper powers",
+      "valuesTitle": "An institution, not individuals"
+    },
+    "ceo": {
+      "meta": {
+        "title": "CEO Message",
+        "description": "A message from Haji Noshad Ahmed, President & CEO of Noshad Group of Companies."
+      },
+      "meetTeam": "Meet the team"
+    },
+    "team": {
+      "meta": {
+        "title": "Our Team",
+        "description": "The leadership of Noshad Group of Companies."
+      },
+      "lead": "The people who lead Noshad Group.",
+      "portraitsPending": "New, consistent portraits for all team members (the old photos are broken)"
+    },
+    "products": {
+      "meta": {
+        "title": "Products",
+        "description": "Copper bus bars, enameled copper wire, copper strip, copper wire, copper ingots and more from Noshad Group, Gujranwala."
+      },
+      "title": "Products",
+      "lead": "Finished copper products and raw materials, in standard sizes or to your specification.",
+      "filterAll": "All",
+      "quoteCta": "Request a quote",
+      "specsTitle": "Specifications",
+      "applicationsTitle": "Applications",
+      "dragHint": "Drag to rotate",
+      "pendingSpecs": "Grades, sizes, tolerances and standards for this product",
+      "customLine": "Standard sizes or custom specifications: we have the capability to meet your requirements.",
+      "allProducts": "All products",
+      "nextProduct": "Next product",
+      "illustrationNote": "illustration",
+      "sizesValue": "Standard sizes or custom specifications"
+    },
+    "manufacturing": {
+      "meta": {
+        "title": "Manufacturing & Quality",
+        "description": "How Noshad Group makes copper products, and how every material is checked in our own laboratory."
+      },
+      "title": "Manufacturing & quality",
+      "lead": "From furnace to finished conductor, under one roof.",
+      "steps": [
+        {
+          "key": "furnace",
+          "title": "Furnace",
+          "basis": "Copper Furnace is listed in the old catalogue."
+        },
+        {
+          "key": "ingot",
+          "title": "Ingot",
+          "basis": "Copper Ingot is listed in the old catalogue."
+        },
+        {
+          "key": "drawing",
+          "title": "Wire & strip",
+          "basis": "Copper wire and bare copper strip are core products."
+        },
+        {
+          "key": "enameling",
+          "title": "Enameled wire",
+          "basis": "Enameled copper wire is a core product."
+        },
+        {
+          "key": "lab",
+          "title": "Laboratory",
+          "basis": "All materials produced regularly checked in our laboratory."
+        }
+      ],
+      "stepPending": "Process description and photos for this stage",
+      "labTitle": "Our laboratory",
+      "labPending": "Tests performed, equipment, and standards tested against"
+    },
+    "services": {
+      "meta": {
+        "title": "Services",
+        "description": "Copper wire, enameled wire, strip, bus bars, ingots and rods from Noshad Metal Works, in standard sizes or custom specifications."
+      },
+      "title": "Services",
+      "rodsPending": "Should Copper Rods get their own product page?"
+    },
+    "careers": {
+      "meta": {
+        "title": "Careers",
+        "description": "Work at Noshad Group of Companies, Gujranwala."
+      },
+      "title": "Careers",
+      "lead": "Build your career in copper.",
+      "emptyState": "There are no open positions listed right now. You are welcome to send a general application.",
+      "formTitle": "Apply",
+      "jobsPending": "Current job openings (add them to pages.careers.jobs in content/site-data.json)"
+    },
+    "contact": {
+      "meta": {
+        "title": "Contact & Quotes",
+        "description": "Request a quote or contact Noshad Group of Companies, Main Sheikhupura Road, Mian Sansi, Gujranwala, Pakistan."
+      },
+      "title": "Let's talk copper.",
+      "lead": "Send an enquiry or request a quote. Tell us the product, the size and the quantity.",
+      "mapLoad": "Load interactive map",
+      "mapOpen": "Open in Google Maps",
+      "whatsappCta": "Chat on WhatsApp",
+      "labels": {
+        "visit": "Visit",
+        "call": "Call",
+        "write": "Write"
+      },
+      "hoursPending": "Opening hours",
+      "whatsappPending": "Confirm that +92 321 3700000 is the WhatsApp number"
+    },
+    "footer": {
+      "title": "Let's make it in copper.",
+      "cta": "Request a quote"
+    },
+    "placeholderLabel": "Content pending",
+    "notFound": {
+      "meta": {
+        "title": "Page not found"
+      },
+      "eyebrow": "Error 404",
+      "title": "This wire leads nowhere.",
+      "body": "The page you were looking for has moved or no longer exists.",
+      "home": "Back to home",
+      "products": "View products"
+    }
+  },
+  "company": {
+    "groupName": "Noshad Group of Companies",
+    "legalEntity": "Noshad Metal Works (Pvt) Ltd",
+    "alternateNames": ["Noshad Group Of Industries", "Noshad Metal Works"],
+    "founded": 1976,
+    "incorporated": 1995,
+    "foundedAs": "a small firm",
+    "industry": "Copper products manufacturing",
+    "location": {
+      "area": "Mian Sansi",
+      "city": "Gujranwala",
+      "country": "Pakistan",
+      "addressVariants": [
+        "Main Sheikhupura Rd, Mian Sansi, Gujranwala",
+        "Main Sheikhupura Road Near Meezan Bank, Gujranwala, Gujranwala, Pakistan"
+      ],
+      "map": {
+        "googleMapsEmbed": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13513.951249252726!2d74.1844687!3d32.137132!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x933ee0269b9b473c!2sNoshad+Metal+Works!5e0!3m2!1sen!2s!4v1486445576964",
+        "lat": 32.137132,
+        "lng": 74.1844687,
+        "placeName": "Noshad Metal Works"
+      }
+    },
+    "contact": {
+      "phones": [
+        {
+          "label": "Mobile",
+          "value": "+923213700000",
+          "display": "+92 321 3700000"
+        },
+        {
+          "label": "Landline",
+          "value": "+92554223676",
+          "display": "(055) 4223676"
+        }
+      ],
+      "emails": ["info@noshadgroup.com.pk", "noshadmetal@yahoo.com"],
+      "whatsapp": "NEEDS_CLIENT_INPUT — confirm which number (if any) is on WhatsApp",
+      "openingHours": "NEEDS_CLIENT_INPUT — old site shows an 'Opening Hours' heading with no hours"
+    },
+    "social": {
+      "facebook": "https://www.facebook.com/noshadmetal/",
+      "twitter": "NEEDS_CLIENT_INPUT — old site links to the generic www.twitter.com",
+      "other": "NEEDS_CLIENT_INPUT — old site links to placeholder www.abc.com"
+    },
+    "productApplications": {
+      "original": "All the products are extensively used in the manufacture of motor, transformer, power, electric welding, instrument and meter, household appliances, refrigeration compressor, special motor, high-frequency transformer and electronic, electrical products.",
+      "list": [
+        "Motors",
+        "Transformers",
+        "Power",
+        "Electric welding",
+        "Instruments and meters",
+        "Household appliances",
+        "Refrigeration compressors",
+        "Special motors",
+        "High-frequency transformers",
+        "Electronic and electrical products"
+      ]
+    }
+  },
+  "facts": {
+    "_note": "The only figures that may be used in count-up animations. All come directly from scraped content.",
+    "items": [
+      {
+        "value": 1976,
+        "label": "Founded as Noshad Metal Works",
+        "source": "profile.php"
+      },
+      {
+        "value": 1995,
+        "label": "Incorporated",
+        "source": "profile.php"
+      },
+      {
+        "value": 10,
+        "label": "Industries our copper serves",
+        "source": "profile.php (count of listed applications)"
+      },
+      {
+        "value": 6,
+        "label": "Product lines",
+        "source": "products.php (4 products + 2 raw materials)"
+      }
+    ],
+    "excluded": [
+      {
+        "claim": "40 years of professional manufacturing history",
+        "reason": "Outdated: 1976 to 2026 is 50 years. Use 'since 1976' until client confirms preferred wording."
+      },
+      {
+        "claim": "10 Years Of Experience!",
+        "reason": "Template text on contacts.php; contradicts the 1976 founding date."
+      }
+    ]
+  },
+  "pages": {
+    "home": {
+      "oldUrl": "/index.php",
+      "metaTitle": {
+        "original": "Welcome Noshad Group Of Industries, Noshad Group of Companies",
+        "rewrite": "Noshad Group — Copper Manufacturers since 1976 | Gujranwala, Pakistan"
+      },
+      "heroSlides": [
+        {
+          "title": "Copper Furnace",
+          "original": "Forging excellence with our advanced copper furnace",
+          "rewrite": "Where it begins: copper, fire and five decades of craft."
+        },
+        {
+          "title": "Copper Enameled Wire",
+          "original": "Discover the unparalleled conductivity and durability of copper enameled wire, ideal for a wide range of electrical applications.",
+          "rewrite": "Enameled copper wire, drawn for conductivity and built to last."
+        },
+        {
+          "title": "Copper Wire",
+          "original": "Power your innovations with our quality copper wire",
+          "rewrite": "Copper wire that carries the current of industry.",
+          "imageNote": "Original image copper-capillary-tube.jpg is broken (404) on the live site."
+        },
+        {
+          "title": "Copper Enameled Wire",
+          "original": "Unleash precision with our copper enameled wire.",
+          "rewrite": null,
+          "imageNote": "Duplicate slide of Copper Enameled Wire. Original image 6mm-enameled-copper-wire.jpg is broken (404)."
+        },
+        {
+          "title": "Copper Bus Bar",
+          "original": "Empower your connections with precision copper bus bars.",
+          "rewrite": "Bus bars that move power with precision.",
+          "imageNote": "Original image 1_tc2di0crg2Eq_NWzwTw1zg.png is broken (404)."
+        },
+        {
+          "title": "Copper Ingots",
+          "original": "Crafting quality from the ground up with our copper ingots.",
+          "rewrite": "Quality cast from the ground up.",
+          "imageNote": "Original image copper-ingots-500x500-1.webp is broken (404)."
+        }
+      ],
+      "aboutTeaser": {
+        "heading": "About Noshad Group",
+        "original": "Founded in 1976, Noshad Metal Works (Pvt) Ltd as a Small firm and subsequent was incorporate in 1995. It is a modernized enterprise with 40 years of professional manufacturing history. From the very beginning till now, the company devotes to research and manufacture enameled copper wire and bare copper strip. All materials produced regularly checked in our laboratory. Noshad Group is most proud of its setup as an institution rather than it being dependant on individuals. Noshad Group has and",
+        "originalNote": "Truncated mid-sentence on the live home page."
+      },
+      "featureBadges": {
+        "_status": "TEMPLATE_FILLER — not used. Generic theme text unrelated to copper manufacturing; listed in audit.",
+        "original": [
+          "24/7 Emergency Available",
+          "Expert and Professional",
+          "Satisfaction Guarantee",
+          "Free Inspection"
+        ]
+      },
+      "qualityBanner": {
+        "original": "Quality Is Our First Priority",
+        "originalSubline": "Great Deals.",
+        "rewrite": "Quality first. Always.",
+        "note": "'Great Deals.' is template text and is dropped."
+      }
+    },
+    "profile": {
+      "oldUrl": "/profile.php",
+      "heading": "About Noshad Group",
+      "pageTitleOriginal": "Message",
+      "pageTitleNote": "Old page title says 'Message' and breadcrumb points to ceo.php — template copy/paste error.",
+      "paragraphs": [
+        {
+          "original": "Founded in 1976, Noshad Metal Works (Pvt) Ltd as a Small firm and subsequent was incorporate in 1995. It is a modernized enterprise with 40 years of professional manufacturing history. From the very beginning till now, the company devotes to research and manufacture enameled copper wire and bare copper strip. All materials produced regularly checked in our laboratory. Noshad Group is most proud of its setup as an institution rather than it being dependant on individuals. Noshad Group has and will always do whatever is possible within its reach to help the society.",
+          "rewrite": "Noshad Metal Works began in 1976 as a small firm and was incorporated in 1995. Since the very beginning, it has devoted itself to one craft: researching and manufacturing enameled copper wire and bare copper strip. Today it is a modern enterprise, and every material it produces is regularly checked in its own laboratory. Noshad Group is proudest of being built as an institution rather than around individuals, and it will always do whatever is within its reach to help society."
+        },
+        {
+          "original": "All the products are extensively used in the manufacture of motor, transformer, power, electric welding, instrument and meter, household appliances, refrigeration compressor, special motor, high-frequency transformer and electronic, electrical products.",
+          "rewrite": "Our copper runs inside motors, transformers, power systems, electric welding, instruments and meters, household appliances, refrigeration compressors, special motors, high-frequency transformers, and electronic and electrical products."
+        },
+        {
+          "original": "In modern years, the company upholds the theory of \"quality first\", we are committed to creating excess value for our customers. The company has a full variety of encashment during the process of continues contact with foreign customers, and have been awarded \"re-contact and trustworthy enterprise\" by the Administration for Industry and Commerce and Financial Department.",
+          "rewrite": "We hold to one principle: quality first, and we are committed to creating more value for our customers.",
+          "rewriteNote": "The sentences about 'encashment' and the 're-contact and trustworthy enterprise' award are left out of the rewrite until the client confirms them (see audit). The award wording and the 'Administration for Industry and Commerce' are not Pakistani bodies."
+        },
+        {
+          "original": "Noshad group of companies will provide to their clients the best quality products with the best perfection and the best service. We are looking forward to cooperating with you.",
+          "rewrite": "Our promise is simple: the best quality products, made with care, backed by the best service. We look forward to working with you."
+        }
+      ],
+      "image": {
+        "_status": "STOCK — not used. office_noshad_group.jpg is a generic laptop stock photo, not the company office.",
+        "originalFile": "images/office_noshad_group.jpg"
+      }
+    },
+    "ceoMessage": {
+      "oldUrl": "/ceo.php",
+      "heading": "CEO Message",
+      "author": {
+        "name": "Haji Noshad Ahmed",
+        "title": "President & CEO",
+        "organisation": "Noshad Group of Companies"
+      },
+      "portrait": null,
+      "tagline": {
+        "original": "Aiming to be a solid global company with a passion for manufacturing and spirit for meeting a challenge",
+        "rewrite": "A solid global company, driven by a passion for manufacturing and a spirit that meets every challenge."
+      },
+      "paragraphs": [
+        {
+          "original": "Thank you very much indeed for visiting Noshad Group of Companies.",
+          "rewrite": "Thank you for visiting Noshad Group of Companies."
+        },
+        {
+          "original": "First, we made a strong effort to create a more open and flexible organizational culture capable of responding to the fast-changing business environment. We also promoted compliance management to become a respected corporate citizen with a firm belief that legal compliance and integrity management are the keys to maintaining a healthy society and a strong market-based economy.",
+          "rewrite": "We have worked hard to build an open, flexible culture that responds quickly to a fast-changing business world. We have also strengthened compliance, because we firmly believe that legal compliance and integrity are the keys to a healthy society and a strong market economy, and we intend to be a respected corporate citizen."
+        },
+        {
+          "original": "In order to recreate the valuable enterprise for environment, we are reforming business structure and innovating productivity.",
+          "rewrite": "To build an enterprise of lasting value for its environment, we are reforming our business structure and innovating in productivity."
+        },
+        {
+          "original": "The success of our customers is the proof of Noshad Group' growth. Our solutions are born out of a desire to see our customers succeed, and the greater success of our customers is our promise.",
+          "rewrite": "Our customers' success is the proof of our growth. Every solution we make is born from a desire to see our customers succeed, and their greater success is our promise."
+        },
+        {
+          "original": "Noshad Group of Companies strives to keep pushing the boundaries for optimal solutions and forging ahead for progress so that we may stay true to our corporate philosophy of being 'Your Best Partner'.",
+          "rewrite": "We keep pushing boundaries and forging ahead, to stay true to our corporate philosophy: to be Your Best Partner."
+        },
+        {
+          "original": "A spirit of challenge ever seeking to innovate has been in the Copper Material of Noshad Group of Companies to date, and defines its future, and it is in this spirit that we will continue to deliver solid value to our customers.",
+          "rewrite": "A spirit of challenge, always seeking to innovate, runs through the copper of Noshad Group. It has shaped us to date and defines our future, and in this spirit we will keep delivering solid value to our customers."
+        },
+        {
+          "original": "With \"creating customer value\" as the first and primary business goal, Noshad Group will maintain to create enjoyable, eco-friendly, and people-oriented living spaces through endless willpower and modernism.",
+          "rewrite": "Creating customer value is our first and primary goal.",
+          "rewriteNote": "'Living spaces' does not describe a copper manufacturer; the second half is held back pending client review (see audit)."
+        }
+      ],
+      "signOff": {
+        "original": "Thank you",
+        "rewrite": "Thank you."
+      },
+      "portraitNote": "NEEDS_CLIENT_INPUT — new high-resolution portrait"
+    },
+    "team": {
+      "oldUrl": "/our_team.php",
+      "heading": "Our Team",
+      "members": [
+        {
+          "name": "Noshad Ahmed",
+          "role": "CEO",
+          "photo": null,
+          "originalPhoto": "images/noshad sb pictures (2).jpg",
+          "photoStatus": "BROKEN_ON_LIVE_SITE"
+        },
+        {
+          "name": "Irshad Ahmed",
+          "role": "Director",
+          "photo": null,
+          "originalPhoto": "images/WhatsApp Image 2024-07-07 at 2.35.45 PM.jpeg",
+          "photoStatus": "BROKEN_ON_LIVE_SITE"
+        },
+        {
+          "name": "Riaz Ahmed",
+          "role": "Director",
+          "photo": null,
+          "originalPhoto": "images/WhatsApp Image 2024-07-07 at 3.15.50 PM.jpeg",
+          "photoStatus": "BROKEN_ON_LIVE_SITE"
+        },
+        {
+          "name": "Muhammad Abdullah",
+          "role": "Managing Director (International Relations)",
+          "photo": null,
+          "originalPhoto": "images/WhatsApp Image 2024-07-07 at 2.58.39 PM (1).jpeg",
+          "photoStatus": "BROKEN_ON_LIVE_SITE"
+        },
+        {
+          "name": "Muhammad Hamza",
+          "role": "Managing Director (Imports & Export)",
+          "photo": null,
+          "originalPhoto": "images/WhatsApp Image 2024-07-07 at 3.21.03 PM.jpeg",
+          "photoStatus": "BROKEN_ON_LIVE_SITE"
+        },
+        {
+          "name": "Muhammad Tayyab",
+          "role": "Managing Director (Purchase)",
+          "photo": null,
+          "originalPhoto": "images/WhatsApp Image 2024-07-07 at 3.18.08 PM (1).jpeg",
+          "photoStatus": "BROKEN_ON_LIVE_SITE"
+        },
+        {
+          "name": "Abdul Muheet",
+          "role": "Managing Director (Marketing & Operations)",
+          "photo": null,
+          "originalPhoto": "images/WhatsApp Image 2024-07-09 at 6.15.28 PM.jpeg",
+          "photoStatus": "BROKEN_ON_LIVE_SITE"
+        },
+        {
+          "name": "Umair Irshad",
+          "role": "Managing Director (Sales)",
+          "photo": null,
+          "originalPhoto": "images/WhatsApp Image 2024-07-09 at 6.26.07 PM.jpeg",
+          "photoStatus": "BROKEN_ON_LIVE_SITE"
+        },
+        {
+          "name": "Muhammad Bilal",
+          "role": "Managing Director (Sales)",
+          "photo": null,
+          "originalPhoto": "images/WhatsApp Image 2024-07-09 at 6.24.28 PM.jpeg",
+          "photoStatus": "BROKEN_ON_LIVE_SITE"
+        }
+      ],
+      "note": "CEO is 'Noshad Ahmed' on the team page and 'Haji Noshad Ahmed, President & CEO' on the CEO page. Confirm the preferred form."
+    },
+    "services": {
+      "oldUrl": "/services.php",
+      "heading": "Our Services",
+      "intro": {
+        "headlineOriginal": "Welcome to Noshad Group Of Industries- Your Premier Copper Products Manufacturer",
+        "original": "At Noshad Metal Works (Pvt) Ltd, we take pride in being a leading manufacturer of high-quality copper products. With a commitment to excellence and innovation, we specialize in crafting a diverse range of copper items including:",
+        "rewrite": "Noshad Metal Works (Pvt) Ltd manufactures high-quality copper products, with a commitment to excellence and innovation. Our range includes:"
+      },
+      "offerings": [
+        {
+          "name": "Copper Wire",
+          "original": "Versatile and durable, available in various gauges.",
+          "productSlug": "copper-wire"
+        },
+        {
+          "name": "Copper Enameled Wire",
+          "original": "Ideal for applications requiring insulation and electrical conductivity.",
+          "productSlug": "enameled-copper-wire"
+        },
+        {
+          "name": "Copper Strip",
+          "original": "Precision-engineered for superior performance in diverse industries.",
+          "productSlug": "copper-strip"
+        },
+        {
+          "name": "Copper Busbar",
+          "original": "Reliable and efficient electrical conductors for power distribution.",
+          "productSlug": "copper-bus-bar"
+        },
+        {
+          "name": "Copper Ingot",
+          "original": "Pure copper ingots crafted to exacting standards.",
+          "productSlug": "copper-ingot"
+        },
+        {
+          "name": "Copper Rods",
+          "original": "Various sizes to meet specific industrial needs.",
+          "productSlug": null,
+          "note": "Copper Rods appear only here, not in the product catalogue. NEEDS CLIENT INPUT."
+        }
+      ],
+      "closing": [
+        {
+          "original": "Our products are manufactured using state-of-the-art technology and adhere to the highest industry standards, ensuring durability, reliability, and optimal performance. Whether you need standardized sizes or custom specifications, we have the capabilities to meet your requirements.",
+          "rewrite": "Every product is made with state-of-the-art technology to the highest industry standards, for durability, reliability and optimal performance. Standard sizes or custom specifications: we have the capability to meet your requirements."
+        },
+        {
+          "original": "Explore our comprehensive range of copper products and discover why businesses worldwide trust Noshad Metal Works (Pvt) Ltd for their copper needs. For more information or to discuss your specific project requirements, contact us today.",
+          "rewrite": "Explore our range, and talk to us about your project today.",
+          "rewriteNote": "'businesses worldwide trust' is kept out until the client confirms export markets."
+        }
+      ],
+      "customWork": "Standardized sizes or custom specifications (from original text)."
+    },
+    "careers": {
+      "oldUrl": "/career.php",
+      "heading": "Career",
+      "listingHeading": "Jobs Listing",
+      "jobs": [],
+      "note": "The live 'Jobs Listing' is empty. NEEDS CLIENT INPUT: current openings, or confirmation that the page should accept general applications."
+    },
+    "contact": {
+      "oldUrl": "/contacts.php",
+      "heading": "Contact us",
+      "formHeading": "Send us a message",
+      "infoHeading": "get in touch",
+      "oldFormFields": ["Your Name", "Phone Number", "Email Adress", "Massege"],
+      "oldTagline": {
+        "original": "10 Years Of Experience!",
+        "_status": "TEMPLATE_FILLER — contradicts 1976; not used"
+      }
+    }
+  },
+  "productCategories": [
+    {
+      "slug": "products",
+      "name": "Products",
+      "oldUrl": "/products.php?id=MQ==&cat=Mg==",
+      "oldCatParam": "Mg=="
+    },
+    {
+      "slug": "raw-materials",
+      "name": "Raw Material",
+      "oldUrl": "/products.php?MQ==&cat=MQ==",
+      "oldCatParam": "MQ=="
+    }
+  ],
+  "products": [
+    {
+      "slug": "copper-bus-bar",
+      "name": "Copper Bus Bar",
+      "category": "products",
+      "oldUrl": "/detail.php?id=MQ==",
+      "summary": {
+        "original": "Empower your connections with precision copper bus bars.",
+        "source": "home hero slide"
+      },
+      "servicesLine": "Reliable and efficient electrical conductors for power distribution.",
+      "description": {
+        "original": "test",
+        "_status": "PLACEHOLDER_ON_OLD_SITE"
+      },
+      "specs": "NEEDS_CLIENT_INPUT",
+      "price": {
+        "original": "Rs. Call Us",
+        "_status": "Not a price; replaced by 'Request a quote'"
+      }
+    },
+    {
+      "slug": "enameled-copper-wire",
+      "name": "Copper Enamelled Wire",
+      "nameVariants": ["Copper Enameled Wire", "Enameled copper wire"],
+      "category": "products",
+      "oldUrl": "/detail.php?id=Mg==",
+      "summary": {
+        "original": "Discover the unparalleled conductivity and durability of copper enameled wire, ideal for a wide range of electrical applications.",
+        "source": "home hero slide"
+      },
+      "servicesLine": "Ideal for applications requiring insulation and electrical conductivity.",
+      "description": {
+        "original": "This is testing product. (repeated 9×)",
+        "_status": "PLACEHOLDER_ON_OLD_SITE"
+      },
+      "specs": "NEEDS_CLIENT_INPUT",
+      "price": {
+        "original": "Rs. Call Us",
+        "_status": "Not a price; replaced by 'Request a quote'"
+      }
+    },
+    {
+      "slug": "copper-strip",
+      "name": "Copper Strip",
+      "nameVariants": ["Bare copper strip"],
+      "category": "products",
+      "oldUrl": "/detail.php?id=Mw==",
+      "summary": {
+        "original": "Precision-engineered for superior performance in diverse industries.",
+        "source": "services.php"
+      },
+      "servicesLine": "Precision-engineered for superior performance in diverse industries.",
+      "description": {
+        "original": "This is testing content for the products detail of website. (repeated 6×)",
+        "_status": "PLACEHOLDER_ON_OLD_SITE"
+      },
+      "specs": "NEEDS_CLIENT_INPUT",
+      "price": {
+        "original": "Rs. Call Us",
+        "_status": "Not a price; replaced by 'Request a quote'"
+      }
+    },
+    {
+      "slug": "copper-wire",
+      "name": "Copper Wire",
+      "category": "products",
+      "oldUrl": "/detail.php?id=NA==",
+      "summary": {
+        "original": "Power your innovations with our quality copper wire",
+        "source": "home hero slide"
+      },
+      "servicesLine": "Versatile and durable, available in various gauges.",
+      "description": {
+        "original": "This is testing detial for the website product page. (repeated 7×)",
+        "_status": "PLACEHOLDER_ON_OLD_SITE"
+      },
+      "specs": "NEEDS_CLIENT_INPUT — 'various gauges' is stated; actual gauge range not given",
+      "price": {
+        "original": "Rs. Call Us",
+        "_status": "Not a price; replaced by 'Request a quote'"
+      }
+    },
+    {
+      "slug": "copper-furnace",
+      "name": "Copper Furnace",
+      "category": "raw-materials",
+      "oldUrl": "/detail.php?id=NQ==",
+      "summary": {
+        "original": "Forging excellence with our advanced copper furnace",
+        "source": "home hero slide"
+      },
+      "description": {
+        "original": "This is testing detial for the website product page. (repeated 7×)",
+        "_status": "PLACEHOLDER_ON_OLD_SITE"
+      },
+      "specs": "NEEDS_CLIENT_INPUT",
+      "price": {
+        "original": "Rs. Call Us",
+        "_status": "Not a price; replaced by 'Request a quote'"
+      },
+      "note": "Listed as a raw-material product, but reads like a facility/process. NEEDS CLIENT INPUT: is it sold, or should it move to Manufacturing?"
+    },
+    {
+      "slug": "copper-ingot",
+      "name": "Copper Ingot",
+      "nameVariants": ["Copper Ingots"],
+      "category": "raw-materials",
+      "oldUrl": "/detail.php?id=Ng==",
+      "summary": {
+        "original": "Crafting quality from the ground up with our copper ingots.",
+        "source": "home hero slide"
+      },
+      "servicesLine": "Pure copper ingots crafted to exacting standards.",
+      "description": {
+        "original": "<p>Testing</p>",
+        "_status": "PLACEHOLDER_ON_OLD_SITE"
+      },
+      "specs": "NEEDS_CLIENT_INPUT — purity grade not stated",
+      "price": {
+        "original": "Rs. Call Us",
+        "_status": "Not a price; replaced by 'Request a quote'"
+      }
+    }
+  ],
+  "quality": {
+    "laboratory": {
+      "original": "All materials produced regularly checked in our laboratory.",
+      "rewrite": "Every material we produce is regularly checked in our own laboratory.",
+      "details": "NEEDS_CLIENT_INPUT — tests performed, equipment, standards tested against, photos"
+    },
+    "philosophy": {
+      "original": "quality first",
+      "source": "profile.php"
+    },
+    "manufacturingProcess": "NEEDS_CLIENT_INPUT — no process description exists on the old site. Section will use labelled placeholders until supplied."
+  },
+  "affiliations": {
+    "heading": {
+      "original": "our Affilations"
+    },
+    "items": [
+      {
+        "name": "Pakistan Standards",
+        "logo": null,
+        "status": "NEEDS_CLIENT_CONFIRMATION — certificate/licence number and scope"
+      },
+      {
+        "name": "ISO 9002 / SGS (logo)",
+        "logo": null,
+        "status": "NEEDS_CLIENT_CONFIRMATION — ISO 9002 was withdrawn in 2003; confirm current certification (e.g. ISO 9001) before display"
+      },
+      {
+        "name": "Unknown (BIR logo filename)",
+        "logo": null,
+        "originalFile": "images/200px-BIR_logo_long_RGB_transparent_lowres.png",
+        "status": "BROKEN_ON_LIVE_SITE — filename suggests Bureau of International Recycling; confirm membership"
+      },
+      {
+        "name": "Unknown",
+        "logo": null,
+        "originalFile": "images/logo21.jpg",
+        "status": "BROKEN_ON_LIVE_SITE — unknown logo"
+      }
+    ]
+  },
+  "legal": {
+    "copyright": {
+      "original": "Copyright Noshad Group of Companies . All Rights Reserved"
+    },
+    "footerAbout": "Uses the truncated About paragraph on the old site."
+  }
+}

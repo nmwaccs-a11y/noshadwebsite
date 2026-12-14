@@ -1,36 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Noshad Group: website
 
-## Getting Started
+The new website for **Noshad Group of Companies / Noshad Metal Works (Pvt) Ltd**, copper manufacturers in Mian Sansi, Gujranwala, since 1976.
 
-First, run the development server:
+Read these first:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- [`CONTENT_AUDIT.md`](CONTENT_AUDIT.md): what was taken from the old site, what is broken or unconfirmed, and the **NEEDS CLIENT INPUT** list.
+- [`SITEMAP_AND_CONCEPT.md`](SITEMAP_AND_CONCEPT.md): the sitemap, the "Drawn from Fire" art direction and why this stack was chosen.
+
+---
+
+## 1. Setup
+
+You need **Node.js 24** (npm 11 comes with it).
+
+```powershell
+npm install
+copy .env.example .env.local   # optional: every value can stay empty
+npm run dev                    # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command          | What it does                                         |
+| ---------------- | ---------------------------------------------------- |
+| `npm run dev`    | Development server with hot reload                   |
+| `npm run build`  | Production build (all pages are prerendered)         |
+| `npm run start`  | Serve the production build (`-- -p 3100` for a port) |
+| `npm run check`  | Typecheck + ESLint + Prettier check                  |
+| `npm run format` | Format everything with Prettier                      |
+| `npm run verify` | Smoke-test the installed animation and 3D libraries  |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm install` prints an `EBADENGINE` warning for `jsdom` (it wants Node 24.15+) and `npm audit` lists issues in Sanity's command-line tools. Neither affects the website. Sanity is installed but not used yet.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 2. Environment variables
 
-## Learn More
+All optional. The site runs with none of them.
 
-To learn more about Next.js, take a look at the following resources:
+| Variable                                                   | Used for                                                                                                                                       |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                     | Canonical URLs, sitemap, Open Graph. Defaults to `site.settings.siteUrl` in the content file                                                   |
+| `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` | Emailing the enquiry, quote and career forms through [Resend](https://resend.com). `CONTACT_FROM_EMAIL` must be on a domain verified in Resend |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Without the Resend keys, the forms are validated and accepted, but nothing is emailed.** The success message then says "Email delivery is not configured yet." Set the keys before launch.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 3. Editing content
 
-## Deploy on Vercel
+**All text lives in [`content/site-data.json`](content/site-data.json).** No text is hard-coded in components.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Every text field has an `original` (verbatim from the old site) and a `rewrite`. The site shows `rewrite` when it exists, otherwise `original`. To go back to the old wording, delete the `rewrite`.
+- `site.*` holds the interface copy (navigation, page titles, buttons, the manufacturing steps, footer).
+- `products[]` holds the catalogue. A new entry with a new `slug` gets its own page, sitemap entry, Open Graph image and Product structured data automatically. It needs a 3D model and line drawing (see `src/components/three/product-models.tsx` and `src/components/products/product-drawing.tsx`); otherwise it falls back to a generic one.
+- `facts` are the only numbers allowed to count up on screen. Only add figures the client has confirmed.
+- `quality`, `affiliations` and award text are kept but **not shown** until the client confirms them (see the audit).
+- Anything marked `NEEDS_CLIENT_INPUT` appears on the site as a dashed **"Content pending"** box. To hide all of those boxes before launch, set `site.settings.showPlaceholders` to `false`.
+- `site.settings.whatsapp`: the number is taken from the listed mobile, +92 321 3700000, and is not confirmed. While placeholders are on, the button shows with a "Content pending" note. Once `showPlaceholders` is `false`, it only appears if `confirmed` is `true`.
+- [`content/redirects.json`](content/redirects.json): the 301 map from the old `.php` URLs (handled by `src/proxy.ts`). The first matching rule wins.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After editing, run `npm run build`. A typo in the JSON will fail the build rather than the live site.
+
+**Images:** the client asked for no images from the old site. Products and the hero are rendered as 3D copper in the browser, and other places use line drawings and monograms. When real photography arrives, add it to `public/` and reference it from the content file.
+
+## 4. Deploying
+
+**Vercel (recommended).** Import the repository, keep the defaults (framework: Next.js), add the environment variables, deploy. Then:
+
+1. Point `noshadgroup.com.pk` at Vercel and set `NEXT_PUBLIC_SITE_URL`.
+2. Check that a few old URLs redirect, e.g. `/profile.php` → `/about` and `/detail.php?id=MQ==` → `/products/copper-bus-bar`.
+3. Submit `https://noshadgroup.com.pk/sitemap.xml` in Google Search Console.
+
+**Any Node host** (a VPS, Netlify, Render, etc.): `npm ci && npm run build && npm run start`. The site needs a Node server for the redirects, forms and Open Graph images; a static export won't work.
+
+The old site's admin area (`/myadmin/`) is not part of this site. `robots.txt` disallows it.
+
+## 5. How it is built
+
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · GSAP (ScrollTrigger, SplitText) · Lenis · Motion · Three.js with React Three Fiber and Drei · React Hook Form + Zod · Resend.
+
+```
+content/                 site-data.json (all copy), redirects.json (301 map)
+src/
+  app/                   one folder per route, plus sitemap, robots, OG images, server actions
+  proxy.ts               301s from old .php URLs; real 404s for unknown products
+  components/
+    intro/               first-visit preloader ("Since 1976")
+    nav/                 header, full-screen menu, transition links
+    cursor/              custom copper cursor (mouse only)
+    motion/              kinetic headings, line reveals, magnetic, count-up, marquee, wire line
+    three/               hero coil, product models, viewer (loaded only in the browser)
+    sections/            page sections (home, about timeline, manufacturing story)
+    products/            catalogue index with filter and hover preview, line drawings
+    forms/               enquiry/quote and career forms
+  lib/
+    content.ts           typed access to the content file
+    seo.tsx              metadata + Organization/LocalBusiness/Product/Breadcrumb JSON-LD
+    spam.ts              honeypot, time trap, per-IP rate limit
+    mailer.ts            Resend delivery
+```
+
+**Accessibility and motion.** With "reduce motion" turned on, the preloader, smooth scroll, cursor, pinned scenes and 3D animation are switched off or replaced by static versions, and all content stays readable. Touch devices get native scrolling and simpler layouts in place of the pinned and horizontal scenes. The site has a skip link, visible focus styles, a focus-trapped menu (Escape closes it) and labelled form errors.
+
+**Spam protection.** Each form has a hidden honeypot field and rejects submissions made within 3 seconds of loading. It also limits each IP to 5 submissions per 10 minutes. Bots get a silent "success". The rate limit is in memory, so on serverless hosting it applies per instance only; add Upstash or Vercel KV if spam becomes a problem.
+
+**Not used yet.** Sanity, Supabase, Cloudinary and Zustand were installed during setup (`src/lib/sanity`, `src/lib/supabase`, `src/lib/cloudinary.ts`, `src/store`) for a later move to a CMS. The site doesn't import them.
+
+## 6. Decisions taken without client answers
+
+These are the defaults. Each can be changed in the content file.
+
+- Missing content shows as labelled **"Content pending"** placeholders (`showPlaceholders`).
+- Unconfirmed claims (the award, ISO 9002 / Pakistan Standards badges, "worldwide") are **hidden**.
+- **Copper Furnace** stays a raw-material product, as on the old site.
+- The **rewritten copy** is shown; the original text is kept next to it.
+- **No old images** are used (client instruction).

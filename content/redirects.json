@@ -1,0 +1,28 @@
+{
+  "_about": "Permanent (301) redirects from old noshadgroup.com.pk URLs to the new routes. Read by next.config.ts. Rules with `query` match on the query string, because the old site used base64 IDs (?id=MQ==).",
+  "redirects": [
+    { "from": "/index.php", "to": "/" },
+    { "from": "/profile.php", "to": "/about" },
+    { "from": "/ceo.php", "to": "/about/ceo-message" },
+    { "from": "/our_team.php", "to": "/about/team" },
+    { "from": "/team.php", "to": "/about/team" },
+    { "from": "/services.php", "to": "/services" },
+    { "from": "/career.php", "to": "/careers" },
+    { "from": "/contacts.php", "to": "/contact" },
+    { "from": "/contact.php", "to": "/contact" },
+    { "from": "/products.php", "query": { "cat": "Mg==" }, "to": "/products?category=products" },
+    {
+      "from": "/products.php",
+      "query": { "cat": "MQ==" },
+      "to": "/products?category=raw-materials"
+    },
+    { "from": "/products.php", "to": "/products" },
+    { "from": "/detail.php", "query": { "id": "MQ==" }, "to": "/products/copper-bus-bar" },
+    { "from": "/detail.php", "query": { "id": "Mg==" }, "to": "/products/enameled-copper-wire" },
+    { "from": "/detail.php", "query": { "id": "Mw==" }, "to": "/products/copper-strip" },
+    { "from": "/detail.php", "query": { "id": "NA==" }, "to": "/products/copper-wire" },
+    { "from": "/detail.php", "query": { "id": "NQ==" }, "to": "/products/copper-furnace" },
+    { "from": "/detail.php", "query": { "id": "Ng==" }, "to": "/products/copper-ingot" },
+    { "from": "/detail.php", "to": "/products" }
+  ]
+}
