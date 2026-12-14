@@ -66,19 +66,37 @@ export function HomeHero() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const scrub = {
-          trigger: root.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.6,
-        };
-        gsap.to(".hx-word-a", { xPercent: -8, ease: "none", scrollTrigger: scrub });
-        gsap.to(".hx-word-b", { xPercent: 7, ease: "none", scrollTrigger: scrub });
-        gsap.to(".hx-copy", { y: -90, autoAlpha: 0.1, ease: "none", scrollTrigger: scrub });
-        gsap.to(".hx-media", { scale: 1.025, ease: "none", scrollTrigger: scrub });
-        gsap.to(".hx-stage", { yPercent: -6, ease: "none", scrollTrigger: scrub });
-      });
+      mm.add(
+        "((max-width: 900px) or (max-height: 540px)) and (prefers-reduced-motion: no-preference)",
+        () => {
+          gsap.to(".hx-title", {
+            yPercent: -12,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top top",
+              end: "center top",
+              scrub: true,
+            },
+          });
+        },
+      );
+      mm.add(
+        "(min-width: 901px) and (min-height: 541px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const scrub = {
+            trigger: root.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          };
+          gsap.to(".hx-word-a", { xPercent: -8, ease: "none", scrollTrigger: scrub });
+          gsap.to(".hx-word-b", { xPercent: 7, ease: "none", scrollTrigger: scrub });
+          gsap.to(".hx-copy", { y: -90, autoAlpha: 0.1, ease: "none", scrollTrigger: scrub });
+          gsap.to(".hx-media", { scale: 1.025, ease: "none", scrollTrigger: scrub });
+          gsap.to(".hx-stage", { yPercent: -6, ease: "none", scrollTrigger: scrub });
+        },
+      );
     },
     { scope: root },
   );

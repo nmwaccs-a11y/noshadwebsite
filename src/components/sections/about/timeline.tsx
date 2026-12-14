@@ -30,12 +30,16 @@ export function Timeline({
   useEffect(() => {
     const measure = () => {
       if (!viewport.current || !track.current) return;
-      setLimit(Math.min(0, viewport.current.clientWidth - track.current.scrollWidth));
+      const left = Math.min(0, viewport.current.clientWidth - track.current.scrollWidth);
+      setLimit(left);
+      if (x.get() < left) x.set(left);
     };
     measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, []);
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport.current!);
+    observer.observe(track.current!);
+    return () => observer.disconnect();
+  }, [x]);
 
   const step = (dir: 1 | -1) => {
     const card = track.current?.querySelector("li")?.clientWidth ?? 400;
@@ -69,7 +73,7 @@ export function Timeline({
           dragConstraints={{ left: limit, right: 0 }}
           dragElastic={0.08}
           style={{ x }}
-          className="relative flex w-max cursor-grab gap-6 px-5 pt-10 active:cursor-grabbing md:px-10"
+          className="relative flex w-max cursor-grab touch-pan-y gap-6 px-5 pt-10 active:cursor-grabbing md:px-10"
         >
           {/* the wire */}
           <span

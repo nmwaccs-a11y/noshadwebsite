@@ -18,18 +18,22 @@ export function Marquee({ items, label }: { items: string[]; label?: string }) {
         const el = track.current!;
         // Track holds two identical halves; moving -50% loops seamlessly.
         const loop = gsap.to(el, { xPercent: -50, ease: "none", duration: 40, repeat: -1 });
+        const touch = matchMedia("(pointer: coarse)").matches;
+        const resetSpeed = gsap.quickTo(loop, "timeScale", { duration: 1.2, ease: "power2.out" });
         const skewTo = gsap.quickTo(el, "skewX", { duration: 0.5, ease: "power3.out" });
         const st = ScrollTrigger.create({
           trigger: root.current,
           start: "top bottom",
           end: "bottom top",
+          onToggle: (self) => loop.paused(!self.isActive),
           onUpdate: (self) => {
             const v = self.getVelocity();
-            loop.timeScale(1 + Math.min(Math.abs(v) / 300, 6));
+            loop.timeScale(1 + Math.min(Math.abs(v) / 300, touch ? 1.5 : 6));
             skewTo(gsap.utils.clamp(-8, 8, v / -250));
-            gsap.to(loop, { timeScale: 1, duration: 1.2, overwrite: true, delay: 0.1 });
+            resetSpeed(1, loop.timeScale());
           },
         });
+        loop.paused(!st.isActive);
         return () => st.kill();
       });
     },

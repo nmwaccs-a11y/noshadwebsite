@@ -10,9 +10,7 @@ import { ButtonLink, Eyebrow } from "@/components/ui/button";
 import { products, productSummary, site, categories } from "@/lib/content";
 
 /**
- * Horizontal product reel. On every screen size the section pins and the
- * vertical scroll drives the cards sideways (phones included). With reduced
- * motion it falls back to a native swipeable row with scroll snapping.
+ * Short screens and reduced motion use native swipe and scroll snapping.
  */
 export function ProductReel() {
   const root = useRef<HTMLElement>(null);
@@ -22,8 +20,10 @@ export function ProductReel() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-height: 620px) and (prefers-reduced-motion: no-preference)", () => {
         const el = track.current!;
+        const touch = matchMedia("(pointer: coarse)").matches;
+        el.scrollLeft = 0;
         // Travel until the last card's right edge sits one gutter from the
         // screen edge (the gutter is the track's own side padding).
         const dist = () => {
@@ -40,13 +40,14 @@ export function ProductReel() {
           scrollTrigger: {
             trigger: root.current,
             pin: true,
-            scrub: 0.8,
+            scrub: touch ? 0.28 : 0.8,
             anticipatePin: 1,
             start: "top top",
             end: () => `+=${dist()}`,
             invalidateOnRefresh: true,
           },
         });
+        if (touch) return;
         // Move the image inside a fixed frame so the edges stay covered.
         gsap.utils.toArray<HTMLElement>(".reel-card").forEach((card) => {
           gsap.fromTo(

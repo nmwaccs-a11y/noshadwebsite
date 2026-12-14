@@ -19,6 +19,7 @@ export function useHeroFilm() {
     let visible = true;
     let choice: boolean | null = null;
     let drag: { id: number; x: number; start: number; width: number } | null = null;
+    let touchStart: { id: number; x: number; y: number } | null = null;
     let pending: number | null = null;
 
     function sync() {
@@ -49,10 +50,17 @@ export function useHeroFilm() {
     }
     function down(e: PointerEvent) {
       if (!e.isPrimary || e.button !== 0 || !el.duration || drag) return;
+      if (e.pointerType === "touch") {
+        touchStart = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        return;
+      }
+      begin(e, e.clientX);
+    }
+    function begin(e: PointerEvent, x: number) {
       surface.setPointerCapture(e.pointerId);
       drag = {
         id: e.pointerId,
-        x: e.clientX,
+        x,
         start: el.currentTime / el.duration,
         width: surface.clientWidth,
       };
@@ -60,11 +68,22 @@ export function useHeroFilm() {
       el.pause();
     }
     function move(e: PointerEvent) {
+      // Let native vertical scrolling win before pausing the film.
+      if (touchStart?.id === e.pointerId) {
+        const dx = Math.abs(e.clientX - touchStart.x);
+        const dy = Math.abs(e.clientY - touchStart.y);
+        if (Math.max(dx, dy) < 6) return;
+        const start = touchStart;
+        touchStart = null;
+        if (dx <= dy) return;
+        begin(e, start.x);
+      }
       if (!drag || e.pointerId !== drag.id) return;
       pending = drag.start + (e.clientX - drag.x) / drag.width;
       seek();
     }
     function release(e: PointerEvent) {
+      if (touchStart?.id === e.pointerId) touchStart = null;
       if (drag?.id !== e.pointerId) return;
       drag = null;
       delete surface.dataset.turning;
@@ -142,7 +161,11 @@ export function useHeroFilm() {
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >
-          <source media="(max-width: 900px)" src="/copper/enamel-loop-small.mp4" type="video/mp4" />
+          <source
+            media="(max-width: 900px), (pointer: coarse) and (max-height: 540px)"
+            src="/copper/enamel-loop-small.mp4"
+            type="video/mp4"
+          />
           <source src="/copper/enamel-loop.mp4" type="video/mp4" />
         </video>
       </div>
