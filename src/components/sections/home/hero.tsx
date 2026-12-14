@@ -1,4 +1,4 @@
-import { ProductPhoto } from "@/components/products/product-photo";
+import { HeroFilm } from "./hero-film";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/lib/content";
 
@@ -24,12 +24,7 @@ export function HomeHero() {
           </ButtonLink>
         </div>
       </div>
-      <ProductPhoto
-        slug="motor"
-        className="cover-photo"
-        sizes="(max-width: 850px) 150vw, 90vw"
-        eager
-      />
+      <HeroFilm />
     </section>
   );
 }
