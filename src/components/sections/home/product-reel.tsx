@@ -9,8 +9,9 @@ import { ButtonLink, Eyebrow } from "@/components/ui/button";
 import { products, productSummary, site, categories } from "@/lib/content";
 
 /**
- * Horizontal product reel. Desktop: the section pins and scroll drives it
- * sideways. Touch: a native swipeable row with scroll snapping.
+ * Horizontal product reel. On every screen size the section pins and the
+ * vertical scroll drives the cards sideways (phones included). With reduced
+ * motion it falls back to a native swipeable row with scroll snapping.
  */
 export function ProductReel() {
   const root = useRef<HTMLElement>(null);
@@ -20,9 +21,15 @@ export function ProductReel() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         const el = track.current!;
-        const dist = () => el.scrollWidth - window.innerWidth + 80;
+        // Travel until the last card's right edge sits one gutter from the
+        // screen edge (the gutter is the track's own side padding).
+        const dist = () => {
+          const last = el.lastElementChild as HTMLElement;
+          const pad = parseFloat(getComputedStyle(el).paddingLeft);
+          return Math.max(0, last.offsetLeft + last.offsetWidth + pad - window.innerWidth);
+        };
         const tween = gsap.to(el, {
           x: () => -dist(),
           ease: "none",
@@ -30,6 +37,7 @@ export function ProductReel() {
             trigger: root.current,
             pin: true,
             scrub: 0.8,
+            anticipatePin: 1,
             start: "top top",
             end: () => `+=${dist()}`,
             invalidateOnRefresh: true,
@@ -64,11 +72,11 @@ export function ProductReel() {
     <section
       ref={root}
       aria-labelledby="reel-title"
-      className="product-reel relative overflow-hidden py-20 lg:flex lg:items-center motion-safe:lg:h-svh motion-safe:lg:py-0"
+      className="product-reel relative overflow-hidden py-20 motion-safe:flex motion-safe:h-svh motion-safe:items-center motion-safe:py-0"
     >
       <div
         ref={track}
-        className="flex snap-x snap-mandatory [scrollbar-width:none] gap-5 overflow-x-auto px-5 pb-6 md:px-10 lg:pb-0 motion-safe:lg:snap-none motion-safe:lg:overflow-visible"
+        className="flex snap-x snap-mandatory [scrollbar-width:none] gap-5 overflow-x-auto px-5 pb-6 motion-safe:snap-none motion-safe:overflow-visible motion-safe:pb-0 md:px-10"
       >
         <div className="flex w-[80vw] shrink-0 snap-start flex-col justify-between gap-10 sm:w-[420px] lg:w-[34vw]">
           <div>
