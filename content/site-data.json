@@ -4,12 +4,12 @@
     "scrapedFrom": "https://noshadgroup.com.pk/",
     "scrapedOn": "2026-12-13",
     "rewriteStatus": "draft — awaiting client approval",
-    "imagePolicy": "Per client direction (2026-12-13), no images from the old website are used. Visuals are procedural 3D, SVG line drawings and typography. Old image filenames are kept below only for reference in the audit."
+    "imagePolicy": "Per client direction (2026-12-13), no images from the old website are used. The website uses still studio images and typography. Old image filenames are kept below only for reference in the audit."
   },
   "site": {
     "settings": {
       "siteUrl": "https://noshadgroup.com.pk",
-      "showPlaceholders": true,
+      "showPlaceholders": false,
       "_showPlaceholdersNote": "Set to false at launch to hide every 'Content pending' block instead of showing it.",
       "whatsapp": {
         "number": "923213700000",
@@ -147,12 +147,10 @@
       "quoteCta": "Request a quote",
       "specsTitle": "Specifications",
       "applicationsTitle": "Applications",
-      "dragHint": "Drag to rotate",
       "pendingSpecs": "Grades, sizes, tolerances and standards for this product",
       "customLine": "Standard sizes or custom specifications: we have the capability to meet your requirements.",
       "allProducts": "All products",
       "nextProduct": "Next product",
-      "illustrationNote": "illustration",
       "sizesValue": "Standard sizes or custom specifications"
     },
     "manufacturing": {

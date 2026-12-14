@@ -300,51 +300,6 @@ main [class*="rounded-[28px]"] {
   margin-bottom: 1.6rem;
   color: var(--ash-dim);
 }
-.cover-film {
-  position: relative;
-  align-self: center;
-  width: 100%;
-  height: 100%;
-  min-height: 36vw;
-  max-height: 60vw;
-  background: #1628de;
-  overflow: hidden;
-  isolation: isolate;
-}
-.film-screen {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.film-switch {
-  position: absolute;
-  bottom: clamp(0.75rem, 1.5vw, 1.7rem);
-  right: clamp(0.75rem, 1.5vw, 1.7rem);
-  display: flex;
-  gap: 8px;
-  z-index: 1;
-}
-.film-switch button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-width: 46px;
-  height: 46px;
-  padding: 0 15px;
-  background: #111b;
-  backdrop-filter: blur(10px);
-  border-radius: 25px;
-  border: 1px solid #fff7;
-  color: white;
-  font: 500 0.73rem var(--plex-mono);
-  transition: background 0.35s;
-}
-.film-switch button:hover {
-  background: #2935dd;
-}
 .origin-scene,
 .site-end,
 .product-reel {
@@ -439,6 +394,18 @@ html.has-cursor .photo-dialog button * {
 .photo-dialog :focus-visible {
   outline-color: white;
 }
+/* The wide stator photo has blue space on both sides of the winding. */
+.cover-photo {
+  align-self: stretch;
+  aspect-ratio: auto;
+  min-height: 36vw;
+}
+.cover-photo img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
 .quality-scene > div[aria-hidden] {
   display: none;
 }
@@ -527,8 +494,134 @@ html.has-cursor .photo-dialog button * {
   font-family: var(--bodoni);
   font-style: italic;
 }
-#site-menu .font-display {
-  font-size: clamp(2rem, 4.8vw, 5rem);
+.menu-layout {
+  padding-block: calc(var(--header-h) + clamp(20px, 4svh, 56px)) clamp(24px, 4svh, 56px);
+  align-content: center;
+}
+.menu-choice {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.7rem, 2vw, 2.6rem);
+  min-height: clamp(3.8rem, 9svh, 5rem);
+  padding: 0.38em 0.4em 0.38em 0.15em;
+  font-size: clamp(1.6rem, 8vw, 3.4rem);
+  line-height: 1.06;
+}
+.menu-choice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--copper);
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+}
+.menu-title {
+  width: fit-content;
+}
+.menu-number {
+  color: var(--ash-dim);
+}
+.menu-arrow {
+  width: 0.66em;
+  height: 0.66em;
+  opacity: 0.45;
+  transform: rotate(45deg);
+}
+.menu-choice[aria-current] {
+  color: var(--copper);
+}
+.menu-choice[aria-current] :is(.menu-number, .menu-arrow) {
+  color: currentColor;
+  opacity: 1;
+}
+.menu-choice:is(:hover, :focus-visible, :active) {
+  color: white;
+  outline-offset: -3px;
+}
+.menu-choice:is(:hover, :focus-visible, :active)::before {
+  transform: scaleY(1);
+}
+.menu-choice:is(:hover, :focus-visible, :active) .menu-number {
+  color: white;
+}
+.menu-choice:is(:hover, :focus-visible, :active) .menu-arrow {
+  opacity: 1;
+  transform: rotate(0);
+}
+.menu-photo {
+  display: none;
+}
+.menu-info {
+  display: grid;
+  gap: 2rem;
+}
+.menu-info a {
+  display: inline-block;
+}
+.menu-info a:is(:hover, :focus-visible) {
+  color: var(--copper);
+}
+@media (min-width: 540px) {
+  .menu-info {
+    grid-template-columns: auto 1fr;
+    gap: 2vw;
+  }
+}
+@media (min-width: 960px) {
+  .menu-layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 6vw, 8rem);
+  }
+  .menu-choice {
+    min-height: clamp(4.25rem, 11.5svh, 8.2rem);
+    font-size: clamp(2.35rem, min(4.65vw, 7.4svh), 5rem);
+    padding-block: 0.13em;
+  }
+  .menu-photo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    width: min(100%, 66svh);
+    aspect-ratio: 3 / 2;
+    background: #172bea;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-choice,
+  .menu-choice .menu-number {
+    transition: color 240ms ease;
+  }
+  .menu-choice::before {
+    transition: transform 350ms var(--ease-metal);
+  }
+  .menu-title,
+  .menu-arrow {
+    transition:
+      transform 460ms var(--ease-metal),
+      opacity 280ms ease;
+  }
+  .menu-choice:is(:hover, :focus-visible, :active) .menu-title {
+    transform: translateX(0.28em);
+  }
+  .menu-choice:is(:hover, :focus-visible, :active) .menu-number {
+    transform: translateX(0.55em);
+    transition:
+      color 240ms ease,
+      transform 460ms var(--ease-metal);
+  }
+  .menu-info a {
+    transition:
+      color 250ms ease,
+      transform 400ms var(--ease-metal),
+      background-size 400ms var(--ease-metal);
+  }
+  .menu-info a:is(:hover, :focus-visible) {
+    transform: translateX(6px);
+  }
 }
 main aside:has(address) {
   background: var(--ink-2);
@@ -587,17 +680,12 @@ main article footer .font-display {
   .signature {
     font-size: 10vw;
   }
-  .cover-film {
+  .cover-photo {
     height: clamp(75vw, 45svh, 105vw);
     min-height: 0;
-    max-height: none;
   }
   .inside-copy h1 {
     font-size: clamp(2.6rem, 11vw, 6rem);
-  }
-  .film-switch {
-    right: 1rem;
-    bottom: 0.75rem;
   }
   .cover-copy .group {
     height: 48px;
@@ -610,17 +698,6 @@ main article footer .font-display {
   }
   .site-end nav {
     font-size: 14px;
-  }
-}
-@media (max-width: 480px) {
-  .film-switch {
-    left: 0.75rem;
-    right: 0.75rem;
-    justify-content: space-between;
-  }
-  .film-switch button {
-    width: 46px;
-    padding: 0;
   }
 }
 @media (max-width: 690px) {
@@ -636,9 +713,6 @@ main article footer .font-display {
   .cover-lead {
     font-size: 0.97rem;
   }
-  #site-menu .font-display {
-    font-size: min(9vw, 3rem);
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .cover h1 span,
@@ -651,6 +725,7 @@ main article footer .font-display {
   .signature {
     animation-delay: 0.24s;
   }
+  .cover-photo img,
   .inside-photo img {
     animation: photo-settle 900ms var(--ease-metal) backwards;
   }
@@ -660,6 +735,11 @@ main article footer .font-display {
     transform: scale(1.025);
   }
   @supports (animation-timeline: view()) {
+    .cover-photo img {
+      animation: cover-drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
     .catalogue-photo,
     .quality-photo,
     .services-grid .product-photo {
@@ -667,6 +747,11 @@ main article footer .font-display {
       animation-timeline: view();
       animation-range: entry 0% entry 42%;
     }
+  }
+}
+@keyframes cover-drift {
+  to {
+    transform: translateY(2%) scale(1.05);
   }
 }
 @keyframes photo-settle {

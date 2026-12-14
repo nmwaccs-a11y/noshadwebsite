@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Expand, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useRef, useState } from "react";
-import { ProductPhoto } from "./product-photo";
+import { ProductPhoto, studioImage } from "./product-photo";
 
 export function ProductCloseup({ slug, name }: { slug: string; name: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -77,7 +77,7 @@ export function ProductCloseup({ slug, name }: { slug: string; name: string }) {
               <Image
                 unoptimized
                 loading="eager"
-                src={`/copper/${slug}.webp`}
+                src={`/copper/${studioImage(slug)}.webp`}
                 width={3840}
                 height={2560}
                 alt={name}

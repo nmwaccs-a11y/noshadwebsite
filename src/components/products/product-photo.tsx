@@ -1,5 +1,3 @@
-import { ProductDrawing } from "./product-drawing";
-
 const descriptions: Record<string, string> = {
   "copper-bus-bar": "Stack of flat, square-cut copper bus bars",
   "copper-wire": "Bound coil of bare copper wire",
@@ -16,12 +14,16 @@ const descriptions: Record<string, string> = {
   lab: "Copper samples of increasing diameter",
 };
 
+export function studioImage(slug: string) {
+  return Object.hasOwn(descriptions, slug) ? slug : "stock";
+}
+
 // The studio exports are already encoded at each size. Select them directly
 // so fine wire details never go through a second lossy conversion.
 export function ProductPhoto({
-  slug,
+  slug: requested,
   className = "",
-  alt = descriptions[slug],
+  alt,
   sizes = "(max-width: 850px) 100vw, 48vw",
   eager = false,
 }: {
@@ -31,8 +33,7 @@ export function ProductPhoto({
   sizes?: string;
   eager?: boolean;
 }) {
-  if (!Object.hasOwn(descriptions, slug))
-    return <ProductDrawing slug={slug} className={className} />;
+  const slug = studioImage(requested);
   const portrait = slug === "portrait";
   const srcSet = [576, 1080, 1536, 3840].map((size) => {
     const width = portrait ? (size * 2) / 3 : size;
@@ -49,7 +50,7 @@ export function ProductPhoto({
         loading={eager ? "eager" : "lazy"}
         fetchPriority={eager ? "high" : "auto"}
         decoding="async"
-        alt={alt}
+        alt={alt ?? descriptions[slug]}
       />
     </picture>
   );

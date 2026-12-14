@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageShell } from "@/components/page-shell";
 import { PageHero } from "@/components/sections/page-hero";
-import { ProductViewer } from "@/components/three/lazy";
 import { Placeholder } from "@/components/ui/placeholder";
 import { ButtonLink, Eyebrow } from "@/components/ui/button";
 import { TransitionLink } from "@/components/nav/transition-link";
@@ -79,27 +78,20 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
       </PageHero>
 
       <section className="px-5 pb-24 md:px-10 md:pb-36">
-        <div className="mx-auto grid max-w-[1800px] gap-12 lg:grid-cols-12">
-          <div className="relative h-[62svh] min-h-[380px] overflow-hidden rounded-[28px] border border-line bg-[#101012] lg:sticky lg:top-24 lg:col-span-7 lg:h-[calc(100svh-8rem)]">
-            <ProductViewer slug={p.slug} label={p.name} />
-            <p className="pointer-events-none absolute bottom-5 left-6 font-mono text-[11px] tracking-[0.2em] text-white uppercase">
-              {s.dragHint} · {s.illustrationNote}
+        <div className="mx-auto grid max-w-[1800px] gap-12 lg:grid-cols-2 lg:gap-x-[6vw]">
+          <div>
+            <p className="mb-6 font-display text-3xl leading-tight md:text-4xl">
+              {p.summary.original}
             </p>
+            {"servicesLine" in p && p.servicesLine && p.servicesLine !== p.summary.original && (
+              <p className="text-lg text-ash-dim">{p.servicesLine}</p>
+            )}
+            {note && (
+              <Placeholder className="mt-6" what={note.replace(/NEEDS CLIENT INPUT:?\s*/, "")} />
+            )}
           </div>
 
-          <div className="space-y-14 lg:col-span-5">
-            <div>
-              <p className="mb-6 font-display text-3xl leading-tight md:text-4xl">
-                {p.summary.original}
-              </p>
-              {"servicesLine" in p && p.servicesLine && p.servicesLine !== p.summary.original && (
-                <p className="text-lg text-ash-dim">{p.servicesLine}</p>
-              )}
-              {note && (
-                <Placeholder className="mt-6" what={note.replace(/NEEDS CLIENT INPUT:?\s*/, "")} />
-              )}
-            </div>
-
+          <div className="space-y-12 lg:row-span-2">
             <div>
               <Eyebrow className="mb-5">{s.specsTitle}</Eyebrow>
               <dl className="mb-5 divide-y divide-line border-y border-line font-mono text-sm">
@@ -130,15 +122,14 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
                 ))}
               </ul>
             </div>
-
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink href={`/contact?product=${p.slug}`} cursor="Quote">
-                {s.quoteCta}
-              </ButtonLink>
-              <ButtonLink href="/products" variant="ghost">
-                {s.allProducts}
-              </ButtonLink>
-            </div>
+          </div>
+          <div className="flex flex-wrap items-start gap-3 lg:col-start-1 lg:row-start-2">
+            <ButtonLink href={`/contact?product=${p.slug}`} cursor="Quote">
+              {s.quoteCta}
+            </ButtonLink>
+            <ButtonLink href="/products" variant="ghost">
+              {s.allProducts}
+            </ButtonLink>
           </div>
         </div>
       </section>

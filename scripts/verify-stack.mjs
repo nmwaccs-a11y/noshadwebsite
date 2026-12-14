@@ -1,7 +1,6 @@
-// Checks that every stack package resolves and that GSAP/ScrollTrigger/SplitText
-// and Three.js actually work. Run with: npm run verify
+// Verify installed packages, animation utilities and responsive photos.
 import { createRequire } from "node:module";
-import { readFileSync } from "node:fs";
+import { accessSync, readFileSync } from "node:fs";
 
 const require = createRequire(import.meta.url);
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
@@ -49,25 +48,15 @@ try {
 }
 
 try {
-  const THREE = await import("three");
-  const mesh = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1, 2),
-    new THREE.MeshStandardMaterial(),
-  );
-  mesh.geometry.computeBoundingSphere();
-  if (Math.abs(mesh.geometry.boundingSphere.radius - 1) > 1e-6) throw new Error("bad geometry");
-  ok(`three r${THREE.REVISION} scene graph + geometry`);
+  const { products } = JSON.parse(readFileSync("content/site-data.json", "utf8"));
+  for (const { slug } of products) {
+    for (const folder of ["576/", "1080/", "1536/", ""]) {
+      accessSync(`public/copper/${folder}${slug}.webp`);
+    }
+  }
+  ok("All catalogue images are available in four sizes");
 } catch (e) {
-  fail("three", e);
-}
-
-try {
-  const fiber = await import("@react-three/fiber");
-  for (const k of ["Canvas", "useFrame", "useThree"])
-    if (!fiber[k]) throw new Error(`${k} missing`);
-  ok("@react-three/fiber exports Canvas/useFrame/useThree");
-} catch (e) {
-  fail("@react-three/fiber", e);
+  fail("Product images", e);
 }
 
 console.log(failed ? `\n${failed} check(s) failed.` : "\nAll checks passed.");
