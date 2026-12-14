@@ -54,6 +54,7 @@ All optional. The site runs with none of them.
 - `site.settings.whatsapp`: the number is taken from the listed mobile, +92 321 3700000, and is not confirmed. While placeholders are on, the button shows with a "Content pending" note. Once `showPlaceholders` is `false`, it only appears if `confirmed` is `true`.
 - [`content/redirects.json`](content/redirects.json): the 301 map from the old `.php` URLs (handled by `src/proxy.ts`). The first matching rule wins.
 - **Company profile PDF:** `public/downloads/noshad-group-company-profile.pdf`, offered on the About page. To update it, replace that file (keep the name) and adjust `site.about.profileDownload.meta` (pages and size) in the content file.
+- **Favicon and app icons** (`src/app/favicon.ico`, `icon1.png`, `icon2.png`, `apple-icon.png`) are generated from `public/copper/nmwlogo.jpg`. If the logo changes, run `node scripts/make-icons.mjs`.
 
 After editing, run `npm run build`. A typo in the JSON will fail the build rather than the live site.
 

@@ -38,6 +38,10 @@ export function ProcessStory({ steps, pending }: { steps: Step[]; pending: strin
           },
         });
         tl.to(".ps-progress", { scaleY: 1, ease: "none", duration: steps.length - 1 }, 0);
+        // Theme accent (the site blue), read once so GSAP can tween to a real colour.
+        const accent = getComputedStyle(document.documentElement)
+          .getPropertyValue("--copper")
+          .trim();
         panels.forEach((panel, i) => {
           if (i === 0) return;
           tl.to(panels[i - 1], { autoAlpha: 0, yPercent: -12, duration: 0.4 }, i - 0.5).to(
@@ -45,7 +49,7 @@ export function ProcessStory({ steps, pending }: { steps: Step[]; pending: strin
             { autoAlpha: 1, yPercent: 0, duration: 0.4 },
             i - 0.3,
           );
-          tl.to(`.ps-dot-${i}`, { backgroundColor: "#d9874e", scale: 1.3, duration: 0.2 }, i - 0.3);
+          tl.to(`.ps-dot-${i}`, { backgroundColor: accent, scale: 1.3, duration: 0.2 }, i - 0.3);
         });
       });
     },

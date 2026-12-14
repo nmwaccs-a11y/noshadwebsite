@@ -4,8 +4,9 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 /**
- * The continuous copper wire that threads between sections. Its stroke is
- * "drawn" as you scroll past, and a hot bead rides the leading edge.
+ * The continuous wire that threads between sections. Its stroke is "drawn"
+ * as you scroll past, and a glowing bead rides the leading edge. Colours come
+ * from the theme (--oxide, --copper), so it always matches the site's blue.
  */
 export function WireLine({ flip = false, className = "" }: { flip?: boolean; className?: string }) {
   const root = useRef<SVGSVGElement>(null);
@@ -49,9 +50,8 @@ export function WireLine({ flip = false, className = "" }: { flip?: boolean; cla
     >
       <defs>
         <linearGradient id="wire-grad" x1="0" x2="1">
-          <stop offset="0" stopColor="#7a3b1e" />
-          <stop offset="0.5" stopColor="#d9874e" />
-          <stop offset="1" stopColor="#ffc9a0" />
+          <stop offset="0" style={{ stopColor: "var(--oxide)" }} />
+          <stop offset="1" style={{ stopColor: "var(--copper)" }} />
         </linearGradient>
         <filter id="bead-glow" x="-200%" y="-200%" width="500%" height="500%">
           <feGaussianBlur stdDeviation="6" />
@@ -65,7 +65,13 @@ export function WireLine({ flip = false, className = "" }: { flip?: boolean; cla
         strokeWidth="2"
         vectorEffect="non-scaling-stroke"
       />
-      <circle className="bead" r="9" fill="#ffc9a0" filter="url(#bead-glow)" opacity="0" />
+      <circle
+        className="bead"
+        r="9"
+        style={{ fill: "var(--copper)" }}
+        filter="url(#bead-glow)"
+        opacity="0"
+      />
     </svg>
   );
 }
