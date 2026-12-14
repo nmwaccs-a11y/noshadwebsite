@@ -13,7 +13,7 @@ type Filter = "all" | CategorySlug;
 const noop = () => () => {};
 
 /**
- * Filterable catalogue as an editorial index. On desktop, hovering a row
+ * Filterable catalogue as an editorial index. On desktop, hovering a product name
  * reveals a floating technical drawing that trails the cursor.
  */
 export function ProductIndex() {
@@ -115,15 +115,24 @@ export function ProductIndex() {
               <TransitionLink
                 href={`/products/${p.slug}`}
                 data-cursor="View"
-                onPointerEnter={() => setHovered(p.slug)}
+                onPointerLeave={() => setHovered(null)}
                 onFocus={() => setHovered(null)}
                 className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-2 py-7 md:grid-cols-[4rem_1.3fr_1fr_10rem_auto] md:py-9"
               >
-                <ProductPhoto slug={p.slug} className="catalogue-photo" />
+                <ProductPhoto
+                  slug={p.slug}
+                  className="catalogue-photo"
+                  alt=""
+                  sizes="(max-width: 690px) 100vw, 50vw"
+                />
                 <span className="font-mono text-xs text-ash-dim">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-4xl leading-none transition-[color,transform] duration-500 ease-metal group-hover:translate-x-3 group-hover:text-copper md:text-6xl">
+                <span
+                  onPointerEnter={() => setHovered(p.slug)}
+                  onPointerLeave={() => setHovered(null)}
+                  className="font-display text-4xl leading-none transition-[color,transform] duration-500 ease-metal group-hover:translate-x-3 group-hover:text-copper md:text-6xl"
+                >
                   {p.name}
                 </span>
                 <span className="col-span-3 row-start-2 max-w-md text-sm text-ash-dim md:col-span-1 md:row-start-auto">

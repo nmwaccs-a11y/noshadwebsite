@@ -1,3 +1,4 @@
+import { ProductCloseup } from "@/components/products/product-closeup";
 import { ProductPhoto } from "@/components/products/product-photo";
 import type { ReactNode } from "react";
 import { KineticHeading } from "@/components/motion/kinetic-heading";
@@ -24,11 +25,11 @@ export function PageHero({
   const artwork: Record<string, string> = {
     "/about": "ribbon",
     "/about/team": "detail",
-    "/about/ceo-message": "ribbon",
+    "/about/ceo-message": "lab",
     "/products": "stock",
     "/careers": "copper-wire",
-    "/contact": "ribbon",
-    "/manufacturing": "copper-furnace",
+    "/contact": "stock",
+    "/manufacturing": "detail",
     "/services": "motor",
   };
   const image = artwork[path] ?? path.split("/").pop()!;
@@ -77,7 +78,11 @@ export function PageHero({
         )}
         {children}
       </div>
-      <ProductPhoto slug={image} className="inside-photo" />
+      {path.startsWith("/products/") ? (
+        <ProductCloseup slug={image} name={title} />
+      ) : (
+        <ProductPhoto slug={image} className="inside-photo" eager />
+      )}
     </section>
   );
 }

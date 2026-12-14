@@ -41,8 +41,8 @@ export function HomeHero() {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.to(".film-screen", {
-          yPercent: 12,
-          scale: 1.1,
+          yPercent: 2,
+          scale: 1.045,
           ease: "none",
           scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.6 },
         });
@@ -84,13 +84,19 @@ export function HomeHero() {
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >
-          <source media="(max-width: 760px)" src="/copper/drawn-small.mp4" type="video/mp4" />
+          <source media="(max-width: 850px)" src="/copper/drawn-small.mp4" type="video/mp4" />
+          <source
+            media="(min-width: 2400px), (min-width: 1440px) and (min-resolution: 2dppx)"
+            src="/copper/drawn-4k.mp4"
+            type="video/mp4"
+          />
           <source src="/copper/drawn.mp4" type="video/mp4" />
         </video>
         {interactive && <CopperCoil />}
         <div className="film-switch">
           <button
             type="button"
+            title={interactive ? "Watch film" : "Interactive coil"}
             onClick={() => {
               if (interactive) setManual(true);
               setInteractive(!interactive);
@@ -99,12 +105,12 @@ export function HomeHero() {
             {interactive ? (
               <>
                 <Film size={17} />
-                Watch film
+                <span className="max-[480px]:sr-only">Watch film</span>
               </>
             ) : (
               <>
                 <Box size={17} />
-                Interactive coil
+                <span className="max-[480px]:sr-only">Interactive coil</span>
               </>
             )}
           </button>

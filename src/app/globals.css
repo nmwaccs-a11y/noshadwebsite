@@ -63,7 +63,7 @@ html.has-cursor * {
   cursor: none !important;
 }
 
-/* ─── Copper as a material, not a flat colour ──────────────────────────── */
+/* â”€â”€â”€ Copper as a material, not a flat colour â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @utility text-copper-sheen {
   background: linear-gradient(
     100deg,
@@ -86,7 +86,7 @@ html.has-cursor * {
   }
 }
 
-/* Thin film grain over the whole site — gives black depth without images. */
+/* Thin film grain over the whole site â€” gives black depth without images. */
 @utility grain {
   &::after {
     content: "";
@@ -109,7 +109,7 @@ html.has-cursor * {
   }
 }
 
-/* ─── Kinetic headings (word-by-word rise, pure CSS so it never blocks LCP) ── */
+/* â”€â”€â”€ Kinetic headings (word-by-word rise, pure CSS so it never blocks LCP) â”€â”€ */
 .kinetic .w {
   display: inline-block;
   overflow: clip;
@@ -141,7 +141,7 @@ html.has-cursor * {
   }
 }
 
-/* ─── Page transitions: molten wipe via React <ViewTransition> ─────────── */
+/* â”€â”€â”€ Page transitions: keep the header steady as content changes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 ::view-transition {
   pointer-events: none;
 }
@@ -156,67 +156,27 @@ html.has-cursor * {
   animation: none;
 }
 ::view-transition-old(.page) {
-  animation: 520ms var(--ease-metal) both page-out;
+  animation: 200ms ease-in both page-fade reverse;
 }
 ::view-transition-new(.page) {
-  animation: 760ms var(--ease-metal) 120ms both page-in;
+  animation:
+    280ms ease-out 80ms both page-fade,
+    480ms var(--ease-metal) 60ms both page-arrive;
 }
-@keyframes page-out {
-  to {
-    opacity: 0.15;
-    transform: translateY(-4vh) scale(0.98);
-    filter: brightness(0.4) sepia(0.6);
-  }
-}
-@keyframes page-in {
+@keyframes page-fade {
   from {
-    clip-path: inset(100% 0 0 0);
-    filter: brightness(1.8) sepia(1) saturate(2.5) hue-rotate(-12deg);
-  }
-  60% {
-    filter: brightness(1.1) sepia(0.2);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-    filter: none;
-  }
-}
-
-/* The copper bead that sweeps up the screen during a route change. */
-.route-bead {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  height: 2px;
-  z-index: 90;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--copper-hot), var(--copper), transparent);
-  box-shadow: 0 0 24px 6px rgb(217 135 78 / 0.55);
-  opacity: 0;
-}
-html[data-routing] .route-bead {
-  animation: bead 820ms var(--ease-metal) both;
-}
-@keyframes bead {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
     opacity: 0;
-    transform: translateY(-100vh);
-  }
-}
-
-@keyframes drip {
-  from {
-    transform: translateY(-100%);
   }
   to {
-    transform: translateY(200%);
+    opacity: 1;
+  }
+}
+@keyframes page-arrive {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: translateY(0);
   }
 }
 
@@ -225,7 +185,7 @@ html[data-intro] .preloader {
   display: flex;
 }
 
-/* ─── Reduced motion: calm versions of everything ──────────────────────── */
+/* â”€â”€â”€ Reduced motion: calm versions of everything â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (prefers-reduced-motion: reduce) {
   .kinetic .w > span {
     transform: none !important;
@@ -235,16 +195,11 @@ html[data-intro] .preloader {
   .text-copper-sheen {
     animation: none;
   }
-  ::view-transition-old(*),
-  ::view-transition-new(*),
-  ::view-transition-group(*) {
-    animation-duration: 150ms !important;
-    animation-delay: 0s !important;
-    clip-path: none !important;
-    transform: none !important;
+  ::view-transition-old(.page) {
+    animation: 120ms linear both page-fade reverse;
   }
-  html[data-routing] .route-bead {
-    animation: none;
+  ::view-transition-new(.page) {
+    animation: 120ms linear both page-fade;
   }
 }
 
@@ -305,7 +260,7 @@ main [class*="rounded-[28px]"] {
   display: grid;
   grid-template-columns: 48% 52%;
   padding-top: var(--header-h);
-  min-height: 100svh;
+  min-height: min(100svh, calc(var(--header-h) + 59vw));
   border-bottom: 1px solid var(--line);
 }
 .cover-copy {
@@ -313,7 +268,7 @@ main [class*="rounded-[28px]"] {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: clamp(40px, 5vh, 100px) 3.3vw;
+  padding: clamp(1.75vw, 10vw - 90px, 3vw) 3.3vw;
 }
 .cover-label {
   font: 500 clamp(0.64rem, 0.8vw, 0.95rem)/1.5 var(--plex-mono);
@@ -327,7 +282,7 @@ main [class*="rounded-[28px]"] {
   font: 400 min(13.65vw, 21svh)/0.925 var(--anton);
   letter-spacing: -0.025em;
   text-transform: uppercase;
-  margin-top: clamp(26px, 5vh, 64px);
+  margin-top: min(5vh, 3.4vw, 64px);
 }
 .cover h1 span {
   display: block;
@@ -347,7 +302,12 @@ main [class*="rounded-[28px]"] {
 }
 .cover-film {
   position: relative;
-  background: #0b0a0d;
+  align-self: center;
+  width: 100%;
+  height: 100%;
+  min-height: 36vw;
+  max-height: 60vw;
+  background: #1628de;
   overflow: hidden;
   isolation: isolate;
 }
@@ -360,8 +320,8 @@ main [class*="rounded-[28px]"] {
 }
 .film-switch {
   position: absolute;
-  bottom: 1.7rem;
-  right: 1.7rem;
+  bottom: clamp(0.75rem, 1.5vw, 1.7rem);
+  right: clamp(0.75rem, 1.5vw, 1.7rem);
   display: flex;
   gap: 8px;
   z-index: 1;
@@ -400,7 +360,7 @@ main [class*="rounded-[28px]"] {
   color: var(--ash);
 }
 .origin-scene .story-year {
-  background: url(/copper/detail.webp) center/cover;
+  background: url(/copper/1536/detail.webp) center/cover;
   color: transparent;
   background-clip: text;
   opacity: 0.24;
@@ -423,10 +383,11 @@ main [class*="rounded-[28px]"] {
 .inside-cover {
   position: relative;
   display: grid;
-  grid-template-columns: 55fr 45fr;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3vw;
   margin: 0 0 clamp(55px, 7vw, 125px);
-  padding-top: var(--header-h);
+  padding: calc(var(--header-h) + 3vw) 3vw 3vw;
   border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
@@ -434,59 +395,76 @@ main [class*="rounded-[28px]"] {
   display: none;
 }
 .inside-copy {
-  padding: 4.5vw 3vw;
+  padding-block: 1vw;
   align-self: center;
   min-width: 0;
 }
 .inside-copy h1 {
-  font-size: clamp(3rem, 7.25vw, 9.6rem);
+  font-size: clamp(3rem, 6.8vw, 9.6rem);
   max-width: none;
   line-height: 1.01;
 }
 .inside-copy h1 .w {
   max-width: 100%;
 }
+/* The campaign uses two native frame shapes. Let each photograph set
+   its own height, independent of adjacent copy or an animated parent. */
 .product-photo {
   position: relative;
   display: block;
   overflow: hidden;
-  background: #151514;
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+  background: #172bea;
 }
 .product-photo img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1s var(--ease-metal);
+  height: auto;
+  transition: transform 800ms var(--ease-metal);
 }
-.inside-photo {
-  min-height: clamp(360px, 36vw, 740px);
+html:has(.photo-dialog[open]) {
+  overflow: hidden;
 }
-.inside-photo img,
-.quality-photo img {
-  position: absolute;
-  inset: 0;
+html.has-cursor .photo-dialog,
+html.has-cursor .photo-dialog * {
+  cursor: auto !important;
+}
+html.has-cursor .photo-dialog button,
+html.has-cursor .photo-dialog button * {
+  cursor: pointer !important;
+}
+.photo-dialog :focus-visible {
+  outline-color: white;
 }
 .quality-scene > div[aria-hidden] {
   display: none;
 }
 .quality-photo {
-  min-height: 380px;
+  aspect-ratio: 2 / 3;
+  max-width: 32rem;
+  margin-inline: auto;
 }
 .quality-scene .kinetic {
   font-size: clamp(3rem, 6.4vw, 7rem);
 }
 .reel-card {
-  padding: 1.4rem;
+  padding: 0 0 1.4rem;
   gap: 1.1rem;
 }
-.reel-card .product-photo {
-  flex: 1;
-  min-height: 0;
-  margin-inline: -1.4rem;
-  width: calc(100% + 2.8rem);
+.reel-card > div {
+  padding-inline: 1.4rem;
 }
-.reel-card .product-photo img {
-  object-fit: contain;
+.reel-card > div:first-child {
+  padding-top: 1.4rem;
+}
+.reel-card .product-photo {
+  flex: none;
+}
+.reel-card img {
+  scale: var(--reel-zoom, 1);
 }
 .catalogue {
   display: grid;
@@ -495,7 +473,7 @@ main [class*="rounded-[28px]"] {
 }
 .catalogue li > a {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   padding: 0 0 1.6rem;
   gap: 0.85rem;
 }
@@ -505,7 +483,6 @@ main [class*="rounded-[28px]"] {
 }
 .catalogue li > a > .catalogue-photo {
   grid-column: 1/-1;
-  aspect-ratio: 1.5;
 }
 .catalogue li > a > span:nth-child(2) {
   grid-row: 2;
@@ -531,9 +508,10 @@ main [class*="rounded-[28px]"] {
   grid-column: 1/-1;
   max-width: 52ch;
 }
-.services-grid .product-photo {
-  aspect-ratio: 1.3;
-  opacity: 1;
+@media (max-width: 767px) {
+  .service-photo {
+    grid-row: 1;
+  }
 }
 .team-grid li {
   aspect-ratio: 1.1;
@@ -571,10 +549,29 @@ main article footer .font-display {
     gap: 8px;
   }
 }
+@media (min-width: 851px) and (max-width: 1100px) {
+  .cover-copy .group {
+    height: 48px;
+  }
+  .cover h1 {
+    font-size: min(13vw, 21svh);
+    margin-top: 2.4vw;
+  }
+  .cover-lead {
+    margin-bottom: 1rem;
+  }
+}
 @media (max-width: 850px) {
   .cover,
   .inside-cover {
     grid-template-columns: 1fr;
+  }
+  .cover {
+    min-height: auto;
+  }
+  .inside-cover {
+    padding: var(--header-h) 0 0;
+    gap: 0;
   }
   .cover-copy,
   .inside-copy {
@@ -591,20 +588,16 @@ main article footer .font-display {
     font-size: 10vw;
   }
   .cover-film {
-    height: 43svh;
-    min-height: 340px;
-  }
-  .inside-photo {
+    height: clamp(75vw, 45svh, 105vw);
     min-height: 0;
-    aspect-ratio: 1.8;
+    max-height: none;
   }
   .inside-copy h1 {
     font-size: clamp(2.6rem, 11vw, 6rem);
   }
   .film-switch {
     right: 1rem;
-    top: 1rem;
-    bottom: auto;
+    bottom: 0.75rem;
   }
   .cover-copy .group {
     height: 48px;
@@ -617,6 +610,17 @@ main article footer .font-display {
   }
   .site-end nav {
     font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .film-switch {
+    left: 0.75rem;
+    right: 0.75rem;
+    justify-content: space-between;
+  }
+  .film-switch button {
+    width: 46px;
+    padding: 0;
   }
 }
 @media (max-width: 690px) {
@@ -632,19 +636,6 @@ main article footer .font-display {
   .cover-lead {
     font-size: 0.97rem;
   }
-  .quality-photo {
-    min-height: 0;
-    aspect-ratio: 1.2;
-  }
-  .services-grid .product-photo {
-    width: 100%;
-    aspect-ratio: 1.65;
-  }
-  .services-grid .group > span:has(.product-photo) {
-    display: block;
-    width: 100%;
-    grid-row: 1;
-  }
   #site-menu .font-display {
     font-size: min(9vw, 3rem);
   }
@@ -652,7 +643,7 @@ main article footer .font-display {
 @media (prefers-reduced-motion: no-preference) {
   .cover h1 span,
   .signature {
-    animation: unmask 1s var(--ease-metal) both;
+    animation: page-fade 500ms ease-out both;
   }
   .cover h1 span:nth-child(2) {
     animation-delay: 0.12s;
@@ -660,13 +651,13 @@ main article footer .font-display {
   .signature {
     animation-delay: 0.24s;
   }
-  .inside-photo {
-    animation: unmask 1.2s var(--ease-metal) both;
+  .inside-photo img {
+    animation: photo-settle 900ms var(--ease-metal) backwards;
   }
   .group:hover .product-photo img,
   .inside-photo:hover img,
   .quality-photo:hover img {
-    transform: scale(1.08);
+    transform: scale(1.025);
   }
   @supports (animation-timeline: view()) {
     .catalogue-photo,
@@ -674,8 +665,16 @@ main article footer .font-display {
     .services-grid .product-photo {
       animation: unmask linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 65%;
+      animation-range: entry 0% entry 42%;
     }
+  }
+}
+@keyframes photo-settle {
+  from {
+    scale: 1.025;
+  }
+  to {
+    scale: 1;
   }
 }
 @keyframes unmask {

@@ -1,10 +1,7 @@
 import { ViewTransition, type ReactNode } from "react";
 import { SiteFooter } from "@/components/footer/site-footer";
 
-/**
- * Wraps every page so route changes tagged "page" (see TransitionLink) play
- * the molten wipe. The footer lives inside so it transitions with the page.
- */
+/** Transition the main content and footer together beneath the persistent header. */
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <ViewTransition

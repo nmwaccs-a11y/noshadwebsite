@@ -35,14 +35,13 @@ export function ProductReel() {
             invalidateOnRefresh: true,
           },
         });
-        // Each photograph grows as it reaches the centre of the screen.
+        // Move the image inside a fixed frame so the edges stay covered.
         gsap.utils.toArray<HTMLElement>(".reel-card").forEach((card) => {
           gsap.fromTo(
-            card.querySelector(".reel-art"),
-            { scale: 0.88, opacity: 0.6 },
+            card.querySelector(".reel-art img"),
+            { "--reel-zoom": 1.035 },
             {
-              scale: 1,
-              opacity: 1,
+              "--reel-zoom": 1,
               ease: "none",
               scrollTrigger: {
                 trigger: card,
@@ -65,11 +64,11 @@ export function ProductReel() {
     <section
       ref={root}
       aria-labelledby="reel-title"
-      className="product-reel relative overflow-hidden py-20 lg:flex lg:h-svh lg:items-center lg:py-0"
+      className="product-reel relative overflow-hidden py-20 lg:flex lg:items-center motion-safe:lg:h-svh motion-safe:lg:py-0"
     >
       <div
         ref={track}
-        className="flex snap-x snap-mandatory [scrollbar-width:none] gap-5 overflow-x-auto px-5 pb-6 md:px-10 lg:snap-none lg:overflow-visible lg:pb-0"
+        className="flex snap-x snap-mandatory [scrollbar-width:none] gap-5 overflow-x-auto px-5 pb-6 md:px-10 lg:pb-0 motion-safe:lg:snap-none motion-safe:lg:overflow-visible"
       >
         <div className="flex w-[80vw] shrink-0 snap-start flex-col justify-between gap-10 sm:w-[420px] lg:w-[34vw]">
           <div>
@@ -92,7 +91,7 @@ export function ProductReel() {
             key={p.slug}
             href={`/products/${p.slug}`}
             data-cursor="View"
-            className="reel-card group relative flex h-[62svh] min-h-[420px] w-[80vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[28px] border border-line bg-ink-2 p-7 transition-colors duration-500 hover:border-copper/60 sm:w-[420px] lg:h-[70vh] lg:w-[30vw]"
+            className="reel-card group relative flex w-[82vw] shrink-0 snap-start flex-col overflow-hidden rounded-[28px] border border-line bg-ink-2 p-7 transition-colors duration-500 hover:border-copper/60 sm:w-[420px] lg:w-[min(35vw,68svh)] lg:min-w-[320px]"
           >
             <div className="flex items-start justify-between font-mono text-xs text-ash-dim">
               <span>
@@ -102,16 +101,14 @@ export function ProductReel() {
             </div>
             <ProductPhoto
               slug={p.slug}
-              className="reel-art mx-auto w-full max-w-full text-copper transition-transform duration-700 ease-metal group-hover:scale-105 group-hover:-rotate-2"
+              className="reel-art"
+              sizes="(max-width: 639px) 82vw, (max-width: 1023px) 420px, 35vw"
+              alt=""
             />
             <div>
               <h3 className="mb-2 font-display text-4xl leading-none">{p.name}</h3>
               <p className="max-w-[34ch] text-sm text-ash-dim">{productSummary(p)}</p>
             </div>
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(70%_60%_at_50%_100%,rgb(217_135_78_/_0.18),transparent_70%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-            />
           </TransitionLink>
         ))}
       </div>

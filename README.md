@@ -56,7 +56,7 @@ All optional. The site runs with none of them.
 
 After editing, run `npm run build`. A typo in the JSON will fail the build rather than the live site.
 
-**Images:** the client asked for no images from the old site. Products and the hero are rendered as 3D copper in the browser, and other places use line drawings and monograms. When real photography arrives, add it to `public/` and reference it from the content file.
+**Studio imagery.** The stills in `public/copper` are generated product illustrations, including a representative furnace. The landscape masters are 3840 × 2560 and the portrait is 2560 × 3840, upscaled from 1536-pixel originals. Keep the 576, 1080 and 1536 subfolders in sync with each master (the folder names give the long edge in pixels). Product pages open the master on demand. The home film is a rendered eight-second loop, with 4K, desktop and mobile encodes and a matching first frame. The interactive WebGL views are separate.
 
 ## 4. Deploying
 

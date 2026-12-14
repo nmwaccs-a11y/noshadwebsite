@@ -56,11 +56,11 @@ export function ProcessStory({ steps, pending }: { steps: Step[]; pending: strin
     <section
       ref={root}
       aria-label="Manufacturing process"
-      className="relative lg:h-svh lg:overflow-hidden"
+      className="relative motion-safe:lg:h-svh motion-safe:lg:overflow-hidden"
     >
-      <div className="mx-auto grid h-full max-w-[1800px] gap-10 px-5 py-16 md:px-10 lg:grid-cols-[auto_1fr] lg:items-center lg:py-0">
+      <div className="mx-auto grid h-full max-w-[1800px] gap-10 px-5 py-16 md:px-10 lg:items-center motion-safe:lg:grid-cols-[auto_1fr] motion-safe:lg:py-0">
         {/* progress wire */}
-        <div aria-hidden className="relative hidden h-[60vh] w-px bg-line lg:block">
+        <div aria-hidden className="relative hidden h-[60vh] w-px bg-line motion-safe:lg:block">
           <div className="ps-progress absolute inset-0 origin-top scale-y-0 bg-gradient-to-b from-copper-hot via-copper to-oxide" />
           {steps.map((s, i) => (
             <span
@@ -71,11 +71,11 @@ export function ProcessStory({ steps, pending }: { steps: Step[]; pending: strin
           ))}
         </div>
 
-        <ol className="relative grid gap-20 lg:block lg:h-[70vh]">
+        <ol className="relative grid gap-20 motion-safe:lg:block motion-safe:lg:h-[70vh]">
           {steps.map((s, i) => (
             <li
               key={s.key}
-              className="ps-step grid items-center gap-10 lg:absolute lg:inset-0 lg:grid-cols-2"
+              className="ps-step grid items-center gap-10 lg:grid-cols-2 motion-safe:lg:absolute motion-safe:lg:inset-0"
             >
               <div>
                 <p className="mb-5 font-mono text-sm text-copper">
@@ -88,7 +88,7 @@ export function ProcessStory({ steps, pending }: { steps: Step[]; pending: strin
               </div>
               <ProductPhoto
                 slug={art[s.key]}
-                className="mx-auto w-full max-w-[560px] text-copper"
+                className="mx-auto w-full max-w-[min(840px,105svh)] text-copper"
               />
             </li>
           ))}

@@ -71,7 +71,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </SmoothScroll>
         <Cursor />
-        <div aria-hidden className="route-bead" />
       </body>
     </html>
   );

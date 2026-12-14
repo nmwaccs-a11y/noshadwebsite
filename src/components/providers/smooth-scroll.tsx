@@ -38,11 +38,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
     getLenis()?.scrollTo(0, { immediate: true, force: true });
     const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
-    const clear = window.setTimeout(() => delete document.documentElement.dataset.routing, 900);
-    return () => {
-      window.clearTimeout(id);
-      window.clearTimeout(clear);
-    };
+    return () => window.clearTimeout(id);
   }, [pathname]);
 
   return children;

@@ -28,22 +28,20 @@ export default function ServicesPage() {
                 <span className="font-mono text-xs text-ash-dim">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-4xl leading-none transition-[color,transform] duration-500 ease-metal group-hover:translate-x-3 group-hover:text-copper md:text-6xl">
+                <span className="font-display text-4xl leading-none transition-[color,transform] duration-500 ease-metal group-hover:translate-x-3 group-hover:text-copper md:text-[clamp(2rem,3.3vw,3.75rem)]">
                   {o.name}
                 </span>
                 <span className="text-ash-dim md:text-lg">{o.original}</span>
-                <span className="hidden w-32 text-copper md:block">
-                  {o.productSlug && (
-                    <ProductPhoto
-                      slug={o.productSlug}
-                      className="w-full opacity-40 transition-opacity duration-500 group-hover:opacity-100"
-                    />
-                  )}
-                </span>
+                <ProductPhoto
+                  slug={o.productSlug ?? "rods"}
+                  className="service-photo"
+                  sizes="(max-width: 767px) 94vw, 18vw"
+                  alt=""
+                />
               </>
             );
             const cls =
-              "group grid items-center gap-x-6 gap-y-3 py-8 md:grid-cols-[4rem_1.2fr_1fr_8rem] md:py-10";
+              "group grid items-center gap-x-6 gap-y-3 py-8 md:grid-cols-[2rem_1.2fr_1fr_18vw] md:py-10";
             return (
               <li key={o.name} className="border-b border-line">
                 {o.productSlug ? (

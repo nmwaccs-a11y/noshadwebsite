@@ -14,9 +14,13 @@ export function HomeQuality() {
         className="pointer-events-none absolute -top-1/4 right-[-20%] size-[70vw] rounded-full bg-[radial-gradient(circle,rgb(111_174_155_/_0.12),transparent_65%)]"
       />
       <div className="relative mx-auto grid max-w-[1800px] gap-10 md:grid-cols-12">
-        <ProductPhoto slug="motor" className="quality-photo md:col-span-4" />
+        <ProductPhoto
+          slug="portrait"
+          sizes="(max-width: 767px) 90vw, 32vw"
+          className="quality-photo md:col-span-4"
+        />
         <Eyebrow className="sr-only">{h.qualityEyebrow}</Eyebrow>
-        <div className="md:col-span-8 md:col-start-5">
+        <div className="self-center md:col-span-8 md:col-start-5">
           <KineticHeading
             text={h.qualityTitle}
             accentWords={[2]}
