@@ -13,6 +13,7 @@ export const metadata = pageMetadata(site.about.meta, "/about");
 
 export default function AboutPage() {
   const a = site.about;
+  const pd = a.profileDownload;
   const [origin, uses, quality, promise] = content.pages.profile.paragraphs;
   return (
     <PageShell>
@@ -36,6 +37,60 @@ export default function AboutPage() {
             <LineReveal className="max-w-2xl text-lg text-ash-dim md:text-xl">
               {copy(promise)}
             </LineReveal>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="profile-title" className="px-5 pb-24 md:px-10 md:pb-32">
+        <div className="mx-auto grid max-w-[1800px] items-center gap-12 overflow-hidden rounded-[28px] border border-line bg-ink-2 p-8 md:grid-cols-12 md:p-14">
+          {/* A typographic stand-in for the brochure cover: two sheets, the top one tilts on hover. */}
+          <a
+            href={pd.file}
+            download={pd.fileName}
+            data-cursor="Download"
+            aria-hidden
+            tabIndex={-1}
+            className="group relative mx-auto block aspect-[3/4] w-full max-w-72 md:col-span-4"
+          >
+            <span className="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-line bg-ink-3 transition-transform duration-700 ease-metal group-hover:translate-x-5 group-hover:translate-y-5" />
+            <span className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-line bg-white p-6 text-ash shadow-[0_30px_60px_-24px_rgb(0_0_0_/_0.35)] transition-transform duration-700 ease-metal group-hover:-rotate-3">
+              <span className="font-mono text-[10px] tracking-[0.25em] uppercase">
+                Noshad Metal Works (Pvt) Ltd
+              </span>
+              <span>
+                <span className="block font-display text-5xl leading-[0.9] tracking-tight">
+                  Copper
+                  <br />
+                  Works
+                </span>
+                <span className="mt-2 block font-display text-2xl text-copper italic">
+                  Since 1976
+                </span>
+              </span>
+              <span className="h-1 w-full bg-[linear-gradient(90deg,var(--oxide),var(--copper),var(--copper-hot))]" />
+            </span>
+          </a>
+
+          <div className="md:col-span-7 md:col-start-6">
+            <Eyebrow className="mb-6">{pd.eyebrow}</Eyebrow>
+            <h2
+              id="profile-title"
+              className="mb-6 font-display text-[clamp(2.4rem,4.6vw,4.6rem)] leading-[0.98]"
+            >
+              {pd.title}
+            </h2>
+            <p className="mb-4 max-w-xl text-lg text-ash-dim">{pd.body}</p>
+            <p className="mb-10 font-mono text-xs tracking-[0.2em] text-ash-dim uppercase">
+              {pd.meta}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href={pd.file} download={pd.fileName} cursor="Download">
+                {pd.cta}
+              </ButtonLink>
+              <ButtonLink href={pd.file} variant="ghost" external cursor="Open">
+                {pd.view}
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { PageShell } from "@/components/page-shell";
 import { PageHero } from "@/components/sections/page-hero";
 import { LineReveal } from "@/components/motion/line-reveal";
@@ -25,11 +26,14 @@ export default function ServicesPage() {
           {s.offerings.map((o, i) => {
             const row = (
               <>
-                <span className="font-mono text-xs text-ash-dim">
+                <span className="service-number font-mono text-xs text-ash-dim">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-display text-4xl leading-none transition-[color,transform] duration-500 ease-metal group-hover:translate-x-3 group-hover:text-copper md:text-[clamp(2rem,3.3vw,3.75rem)]">
+                <span className="service-title flex items-center gap-[0.3em] font-display text-4xl leading-none md:text-[clamp(2rem,3.3vw,3.75rem)]">
                   {o.name}
+                  {o.productSlug && (
+                    <ArrowUpRight className="service-arrow" aria-hidden strokeWidth={1.5} />
+                  )}
                 </span>
                 <span className="text-ash-dim md:text-lg">{o.original}</span>
                 <ProductPhoto
@@ -41,14 +45,14 @@ export default function ServicesPage() {
               </>
             );
             const cls =
-              "group grid items-center gap-x-6 gap-y-3 py-8 md:grid-cols-[2rem_1.2fr_1fr_18vw] md:py-10";
+              "group grid items-center gap-x-6 gap-y-3 px-3 py-8 md:grid-cols-[2rem_1.2fr_1fr_18vw] md:px-5 md:py-10";
             return (
               <li key={o.name} className="border-b border-line">
                 {o.productSlug ? (
                   <TransitionLink
                     href={`/products/${o.productSlug}`}
                     data-cursor="View"
-                    className={cls}
+                    className={`service-choice ${cls}`}
                   >
                     {row}
                   </TransitionLink>

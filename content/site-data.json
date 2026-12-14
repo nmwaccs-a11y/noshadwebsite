@@ -119,7 +119,18 @@
       ],
       "timelinePending": "Further milestones (new plants, product launches, certifications)",
       "applicationsTitle": "What our copper powers",
-      "valuesTitle": "An institution, not individuals"
+      "valuesTitle": "An institution, not individuals",
+      "profileDownload": {
+        "eyebrow": "Company profile",
+        "title": "The whole story, in one document.",
+        "body": "Our history since 1976, how we work, the products we make, the industries we serve, and how to reach us. Ready to share with your team.",
+        "file": "/downloads/noshad-group-company-profile.pdf",
+        "fileName": "Noshad Group - Company Profile.pdf",
+        "meta": "PDF · 9 pages · 4.2 MB",
+        "cta": "Download the profile",
+        "view": "View online",
+        "source": "Supplied by the client (Noshad Group - Company Profile.pdf)"
+      }
     },
     "ceo": {
       "meta": {

@@ -623,6 +623,68 @@ html.has-cursor .photo-dialog button * {
     transform: translateX(6px);
   }
 }
+/* Services product rows: the same hover as the menu links (copper fill
+   rising from the bottom, white type, number and title sliding right,
+   arrow turning upright). */
+.service-choice {
+  position: relative;
+  isolation: isolate;
+}
+.service-choice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--copper);
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+}
+.service-title {
+  width: fit-content;
+}
+.service-arrow {
+  flex: none;
+  width: 0.66em;
+  height: 0.66em;
+  opacity: 0.45;
+  transform: rotate(45deg);
+}
+.service-choice:is(:hover, :focus-visible, :active) {
+  color: white;
+  --ash-dim: rgb(255 255 255 / 0.82);
+  outline-offset: -3px;
+}
+.service-choice:is(:hover, :focus-visible, :active)::before {
+  transform: scaleY(1);
+}
+.service-choice:is(:hover, :focus-visible, :active) .service-arrow {
+  opacity: 1;
+  transform: rotate(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-choice,
+  .service-choice :is(.service-number, span) {
+    transition: color 240ms ease;
+  }
+  .service-choice::before {
+    transition: transform 350ms var(--ease-metal);
+  }
+  .service-title,
+  .service-arrow {
+    transition:
+      transform 460ms var(--ease-metal),
+      opacity 280ms ease;
+  }
+  .service-choice:is(:hover, :focus-visible, :active) .service-title {
+    transform: translateX(0.28em);
+  }
+  .service-choice:is(:hover, :focus-visible, :active) .service-number {
+    transform: translateX(0.55em);
+    transition:
+      color 240ms ease,
+      transform 460ms var(--ease-metal);
+  }
+}
 main aside:has(address) {
   background: var(--ink-2);
   padding: clamp(18px, 2.6vw, 55px);
