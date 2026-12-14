@@ -8,6 +8,6 @@ export const contentType = "image/png";
 export default function Image() {
   return ogImage({
     eyebrow: `${company.location.city}, ${company.location.country}`,
-    title: site.home.heroTitle,
+    title: site.home.heroEyebrow,
   });
 }

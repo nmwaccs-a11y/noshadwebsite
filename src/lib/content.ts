@@ -27,7 +27,7 @@ export function getProduct(slug: string) {
 
 /** Text that describes a product, best source first (never placeholder text). */
 export function productSummary(p: Product): string {
-  return ("servicesLine" in p && p.servicesLine) || p.summary.original;
+  return p.overview;
 }
 
 export const applications = data.company.productApplications.list;

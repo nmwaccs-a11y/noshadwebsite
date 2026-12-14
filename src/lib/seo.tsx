@@ -7,17 +7,41 @@ import {
   siteUrl,
   type Product,
   productSummary,
-  site,
+  products,
 } from "@/lib/content";
 
 /** Per-page metadata with canonical URL and Open Graph, from the content file. */
 export function pageMetadata(meta: { title: string; description: string }, path: string): Metadata {
+  const title = meta.title + " | Noshad Metal Works";
+  const description = meta.description;
+  const productPage = path.startsWith("/products/");
+  const images = [
+    {
+      url: (productPage ? path : "") + "/opengraph-image",
+      width: 1200,
+      height: 630,
+      alt: productPage ? meta.title : "Noshad Metal Works, Gujranwala, Pakistan",
+    },
+  ];
   return {
-    title: meta.title,
-    description: meta.description,
+    title: { absolute: title },
+    description,
     alternates: { canonical: path },
-    openGraph: { title: meta.title, description: meta.description, url: path },
-    twitter: { title: meta.title, description: meta.description },
+    openGraph: {
+      images,
+      title,
+      description,
+      url: path,
+      siteName: company.groupName,
+      type: "website",
+      locale: "en_PK",
+    },
+    twitter: { images, card: "summary_large_image", title, description },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
   };
 }
 
@@ -27,7 +51,7 @@ const orgId = `${siteUrl}/#organization`;
 export function organizationJsonLd() {
   const address = {
     "@type": "PostalAddress",
-    streetAddress: "Main Sheikhupura Road",
+    streetAddress: "Main Sheikhupura Road, Mian Sansi",
     addressLocality: "Gujranwala",
     addressRegion: "Punjab",
     addressCountry: "PK",
@@ -36,10 +60,19 @@ export function organizationJsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": siteUrl + "/#website",
+        url: siteUrl + "/",
+        name: "Noshad Metal Works",
+        alternateName: company.groupName,
+        inLanguage: "en-PK",
+        publisher: { "@id": orgId },
+      },
+      {
         "@type": "Organization",
         "@id": orgId,
         name: company.groupName,
-        legalName: company.legalEntity,
+        logo: siteUrl + "/copper/nmwlogo.jpg",
         alternateName: company.alternateNames,
         url: siteUrl,
         foundingDate: String(company.founded),
@@ -52,6 +85,8 @@ export function organizationJsonLd() {
         "@type": "LocalBusiness",
         "@id": `${siteUrl}/#localbusiness`,
         name: company.legalEntity,
+        alternateName: "Noshad Metal Works",
+        image: siteUrl + "/copper/stock.webp",
         parentOrganization: { "@id": orgId },
         url: siteUrl,
         telephone: phones.map((p) => p.value),
@@ -73,9 +108,9 @@ export function productJsonLd(p: Product) {
     category: p.category === "raw-materials" ? "Raw material" : "Copper product",
     material: "Copper",
     url: `${siteUrl}/products/${p.slug}`,
-    image: `${siteUrl}/products/${p.slug}/opengraph-image`,
+    image: `${siteUrl}/copper/${p.slug}.webp`,
     brand: { "@type": "Brand", name: company.groupName },
-    manufacturer: { "@id": orgId },
+    manufacturer: { "@id": siteUrl + "/#localbusiness" },
   };
 }
 
@@ -102,4 +137,16 @@ export function JsonLd({ data }: { data: object }) {
   );
 }
 
-export const siteName = site.home.meta.title;
+export function catalogueJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Copper products from Noshad Metal Works",
+    itemListElement: products.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: p.name,
+      url: siteUrl + "/products/" + p.slug,
+    })),
+  };
+}

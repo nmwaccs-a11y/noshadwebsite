@@ -7,14 +7,7 @@ import { Placeholder } from "@/components/ui/placeholder";
 import { ButtonLink, Eyebrow } from "@/components/ui/button";
 import { TransitionLink } from "@/components/nav/transition-link";
 import { LineReveal } from "@/components/motion/line-reveal";
-import {
-  applications,
-  categories,
-  getProduct,
-  products,
-  productSummary,
-  site,
-} from "@/lib/content";
+import { categories, getProduct, products, productSummary, site } from "@/lib/content";
 import { JsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -29,8 +22,9 @@ export async function generateMetadata({
   if (!p) return {};
   return pageMetadata(
     {
-      title: p.name,
-      description: `${productSummary(p)} ${p.name} from Noshad Group, Gujranwala, Pakistan. Request a quote.`,
+      title: p.searchTitle,
+      description:
+        productSummary(p) + " Contact Noshad Metal Works in Gujranwala, Pakistan, for details.",
     },
     `/products/${p.slug}`,
   );
@@ -57,6 +51,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
   if (!p) notFound();
 
   const s = site.products;
+  const furnace = p.slug === "copper-furnace";
   const idx = products.indexOf(p);
   const next = products[(idx + 1) % products.length];
   const category = categories.find((c) => c.slug === p.category)?.name ?? "";
@@ -66,7 +61,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
 
   return (
     <>
-      <JsonLd data={productJsonLd(p)} />
+      {!furnace && <JsonLd data={productJsonLd(p)} />}
       <PageHero
         title={p.name}
         crumbs={[
@@ -82,38 +77,38 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
         <div className="mx-auto grid max-w-[1800px] gap-12 lg:grid-cols-2 lg:gap-x-[6vw]">
           <div>
             <LineReveal className="mb-6 font-display text-3xl leading-tight md:text-4xl">
-              {p.summary.original}
+              {productSummary(p)}
             </LineReveal>
-            {"servicesLine" in p && p.servicesLine && p.servicesLine !== p.summary.original && (
-              <LineReveal className="text-lg text-ash-dim">{p.servicesLine}</LineReveal>
-            )}
+            <LineReveal className="text-lg text-ash-dim">{p.buyerGuide}</LineReveal>
             {note && (
               <Placeholder className="mt-6" what={note.replace(/NEEDS CLIENT INPUT:?\s*/, "")} />
             )}
           </div>
 
           <div className="space-y-12 lg:row-span-2">
-            <div data-reveal>
-              <Eyebrow className="mb-5">{s.specsTitle}</Eyebrow>
-              <dl className="mb-5 divide-y divide-line border-y border-line font-mono text-sm">
-                {[
-                  ["Material", "Copper"],
-                  ["Category", category],
-                  ["Sizes", s.sizesValue],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex justify-between gap-6 py-3.5">
-                    <dt className="text-ash-dim">{k}</dt>
-                    <dd className="text-right">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Placeholder what={specNote ? `${s.pendingSpecs}. ${specNote}` : s.pendingSpecs} />
-            </div>
+            {!furnace && (
+              <div data-reveal>
+                <Eyebrow className="mb-5">{s.specsTitle}</Eyebrow>
+                <dl className="mb-5 divide-y divide-line border-y border-line font-mono text-sm">
+                  {[
+                    ["Material", "Copper"],
+                    ["Category", category],
+                    ["Sizes", s.sizesValue],
+                  ].map(([k, v]) => (
+                    <div key={k} className="flex justify-between gap-6 py-3.5">
+                      <dt className="text-ash-dim">{k}</dt>
+                      <dd className="text-right">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <Placeholder what={specNote ? `${s.pendingSpecs}. ${specNote}` : s.pendingSpecs} />
+              </div>
+            )}
 
             <div data-reveal>
               <Eyebrow className="mb-5">{s.applicationsTitle}</Eyebrow>
               <ul className="flex flex-wrap gap-2">
-                {applications.map((a) => (
+                {p.uses.map((a) => (
                   <li
                     key={a}
                     className="rounded-full border border-line px-4 py-2 text-sm text-ash-dim"
@@ -129,8 +124,11 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
             style={{ "--ri": 2 } as React.CSSProperties}
             className="flex flex-wrap items-start gap-3 lg:col-start-1 lg:row-start-2"
           >
-            <ButtonLink href={`/contact?product=${p.slug}`} cursor="Quote">
-              {s.quoteCta}
+            <ButtonLink href={furnace ? "/contact" : `/contact?product=${p.slug}`} cursor="Quote">
+              {furnace ? "Contact us" : s.quoteCta}
+            </ButtonLink>
+            <ButtonLink href="/manufacturing" variant="ghost">
+              {site.manufacturing.title}
             </ButtonLink>
             <ButtonLink href="/products" variant="ghost">
               {s.allProducts}

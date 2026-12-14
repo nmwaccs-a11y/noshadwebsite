@@ -13,7 +13,7 @@ export function ogImage({ eyebrow, title }: { eyebrow: string; title: string }) 
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 72,
-        background: "radial-gradient(70% 90% at 80% 110%, #6b2f14 0%, #0d0a08 60%)",
+        background: "radial-gradient(70% 90% at 80% 110%, #2631b6 0%, #11142b 60%)",
         color: "#ede4d8",
         fontFamily: "serif",
       }}
@@ -33,14 +33,14 @@ export function ogImage({ eyebrow, title }: { eyebrow: string; title: string }) 
             width: 44,
             height: 44,
             borderRadius: 44,
-            border: "4px solid #d9874e",
+            border: "4px solid #bbc1ff",
             display: "flex",
           }}
         />
-        NOSHAD GROUP · EST. 1976
+        NOSHAD METAL WORKS · EST. 1976
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-        <div style={{ fontSize: 26, letterSpacing: 5, color: "#d9874e", fontFamily: "sans-serif" }}>
+        <div style={{ fontSize: 26, letterSpacing: 5, color: "#bbc1ff", fontFamily: "sans-serif" }}>
           {eyebrow.toUpperCase()}
         </div>
         <div style={{ fontSize: 96, lineHeight: 1, maxWidth: 1000 }}>{title}</div>
@@ -49,7 +49,7 @@ export function ogImage({ eyebrow, title }: { eyebrow: string; title: string }) 
         style={{
           height: 4,
           width: "100%",
-          background: "linear-gradient(90deg, #7a3b1e, #d9874e, #ffc9a0)",
+          background: "linear-gradient(90deg, #2935dd, #bbc1ff, #f4f2ec)",
           display: "flex",
         }}
       />

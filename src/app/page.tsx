@@ -14,7 +14,7 @@ export default function HomePage() {
   return (
     <PageShell>
       <HomeHero />
-      <WireLine />
+      <WireLine className="!h-[clamp(48px,6vw,100px)]" />
       <HomeStory />
       <ProductReel />
       <Marquee items={applications} label={site.home.marqueeLabel} />

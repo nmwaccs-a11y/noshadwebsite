@@ -51,7 +51,7 @@ const introScript = `try{if(!sessionStorage.getItem('noshad-intro')&&!matchMedia
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en-PK"
       className={`${sans.variable} ${mono.variable} ${display.variable} ${accent.variable} antialiased`}
       suppressHydrationWarning
     >

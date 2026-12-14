@@ -5,7 +5,7 @@ import { ProductIndex } from "@/components/products/product-index";
 import { ButtonLink } from "@/components/ui/button";
 import { LineReveal } from "@/components/motion/line-reveal";
 import { site } from "@/lib/content";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, JsonLd, catalogueJsonLd } from "@/lib/seo";
 
 export const metadata = pageMetadata(site.products.meta, "/products");
 
@@ -13,6 +13,7 @@ export default function ProductsPage() {
   const s = site.products;
   return (
     <PageShell>
+      <JsonLd data={catalogueJsonLd()} />
       <PageHero title={s.title} lead={s.lead} crumbs={[{ name: s.title, path: "/products" }]} />
       <section className="px-5 pb-24 md:px-10 md:pb-32">
         <div className="mx-auto max-w-[1800px]">

@@ -48,6 +48,12 @@ export function SiteFooter() {
 
       <div className="relative z-[1] mx-auto grid max-w-[1800px] gap-14 px-5 pt-16 md:grid-cols-[1.3fr_1fr_1fr] md:px-10">
         <div>
+          <TransitionLink
+            href="/manufacturing"
+            className="mb-5 inline-block link-wire font-mono text-xs tracking-widest text-copper uppercase"
+          >
+            {site.home.heroEyebrow}
+          </TransitionLink>
           <h2 className="mb-8 max-w-[12ch] font-display text-5xl leading-[0.95] md:text-7xl">
             {site.footer.title}
           </h2>
