@@ -89,6 +89,7 @@ export function ProductIndex() {
               <TransitionLink
                 href={`/products/${p.slug}`}
                 data-cursor="View"
+                data-reveal
                 className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-2 py-7 md:grid-cols-[4rem_1.3fr_1fr_10rem_auto] md:py-9"
               >
                 <ProductPhoto

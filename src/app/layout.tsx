@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import { SiteHeader } from "@/components/nav/site-header";
 import { Cursor } from "@/components/cursor/cursor";
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { Preloader } from "@/components/intro/preloader";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
 import { company, site, siteUrl } from "@/lib/content";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </SmoothScroll>
         <Cursor />
+        <ScrollReveal />
       </body>
     </html>
   );

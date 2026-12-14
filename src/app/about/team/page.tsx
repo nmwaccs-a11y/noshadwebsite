@@ -28,11 +28,15 @@ export default function TeamPage() {
       />
       <section className="px-5 pb-28 md:px-10 md:pb-40">
         <div className="mx-auto max-w-[1800px]">
-          <Placeholder what={site.team.portraitsPending} className="mb-10 max-w-xl" />
+          <div data-reveal>
+            <Placeholder what={site.team.portraitsPending} className="mb-10 max-w-xl" />
+          </div>
           <ul className="team-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {t.members.map((m, i) => (
               <li
                 key={m.name}
+                data-reveal
+                style={{ "--ri": i % 3 } as React.CSSProperties}
                 className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[28px] border border-line bg-ink-2 p-7 transition-colors duration-500 hover:border-copper/60"
               >
                 <span className="font-mono text-xs text-ash-dim">

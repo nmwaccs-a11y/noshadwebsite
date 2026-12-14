@@ -34,7 +34,7 @@ export default function ContactPage() {
 
       <section className="px-5 pb-28 md:px-10 md:pb-40">
         <div className="mx-auto grid max-w-[1800px] gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div data-reveal className="lg:col-span-7">
             {/* Reads ?product= to preselect, so it renders inside Suspense. */}
             <Suspense fallback={null}>
               <EnquiryForm />
@@ -42,7 +42,7 @@ export default function ContactPage() {
           </div>
 
           <aside className="space-y-10 lg:col-span-4 lg:col-start-9">
-            <div>
+            <div data-reveal style={{ "--ri": 1 } as React.CSSProperties}>
               <Eyebrow className="mb-4">{c.labels.visit}</Eyebrow>
               <address className="text-lg not-italic">
                 {company.legalEntity}
@@ -50,7 +50,7 @@ export default function ContactPage() {
                 {company.location.addressVariants[1]}
               </address>
             </div>
-            <div>
+            <div data-reveal style={{ "--ri": 2 } as React.CSSProperties}>
               <Eyebrow className="mb-4">{c.labels.call}</Eyebrow>
               <ul className="space-y-1 text-lg">
                 {phones.map((p) => (
@@ -63,7 +63,7 @@ export default function ContactPage() {
                 ))}
               </ul>
             </div>
-            <div>
+            <div data-reveal style={{ "--ri": 3 } as React.CSSProperties}>
               <Eyebrow className="mb-4">{c.labels.write}</Eyebrow>
               <ul className="space-y-1 text-lg">
                 {emails.map((e) => (
@@ -76,7 +76,7 @@ export default function ContactPage() {
               </ul>
             </div>
             {(site.settings.whatsapp.confirmed || showPlaceholders) && (
-              <div>
+              <div data-reveal style={{ "--ri": 4 } as React.CSSProperties}>
                 <Magnetic>
                   <a
                     href={whatsappUrl}
@@ -92,15 +92,19 @@ export default function ContactPage() {
                 )}
               </div>
             )}
-            <Placeholder what={c.hoursPending} />
-            <MapFacade
-              embed={map.googleMapsEmbed}
-              link={mapsLink}
-              lat={map.lat}
-              lng={map.lng}
-              loadLabel={c.mapLoad}
-              openLabel={c.mapOpen}
-            />
+            <div data-reveal style={{ "--ri": 4 } as React.CSSProperties}>
+              <Placeholder what={c.hoursPending} />
+            </div>
+            <div data-reveal style={{ "--ri": 5 } as React.CSSProperties}>
+              <MapFacade
+                embed={map.googleMapsEmbed}
+                link={mapsLink}
+                lat={map.lat}
+                lng={map.lng}
+                loadLabel={c.mapLoad}
+                openLabel={c.mapOpen}
+              />
+            </div>
           </aside>
         </div>
       </section>

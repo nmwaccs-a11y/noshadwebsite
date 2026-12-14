@@ -6,6 +6,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { Placeholder } from "@/components/ui/placeholder";
 import { ButtonLink, Eyebrow } from "@/components/ui/button";
 import { TransitionLink } from "@/components/nav/transition-link";
+import { LineReveal } from "@/components/motion/line-reveal";
 import {
   applications,
   categories,
@@ -80,11 +81,11 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
       <section className="px-5 pb-24 md:px-10 md:pb-36">
         <div className="mx-auto grid max-w-[1800px] gap-12 lg:grid-cols-2 lg:gap-x-[6vw]">
           <div>
-            <p className="mb-6 font-display text-3xl leading-tight md:text-4xl">
+            <LineReveal className="mb-6 font-display text-3xl leading-tight md:text-4xl">
               {p.summary.original}
-            </p>
+            </LineReveal>
             {"servicesLine" in p && p.servicesLine && p.servicesLine !== p.summary.original && (
-              <p className="text-lg text-ash-dim">{p.servicesLine}</p>
+              <LineReveal className="text-lg text-ash-dim">{p.servicesLine}</LineReveal>
             )}
             {note && (
               <Placeholder className="mt-6" what={note.replace(/NEEDS CLIENT INPUT:?\s*/, "")} />
@@ -92,7 +93,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
           </div>
 
           <div className="space-y-12 lg:row-span-2">
-            <div>
+            <div data-reveal>
               <Eyebrow className="mb-5">{s.specsTitle}</Eyebrow>
               <dl className="mb-5 divide-y divide-line border-y border-line font-mono text-sm">
                 {[
@@ -109,7 +110,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
               <Placeholder what={specNote ? `${s.pendingSpecs}. ${specNote}` : s.pendingSpecs} />
             </div>
 
-            <div>
+            <div data-reveal>
               <Eyebrow className="mb-5">{s.applicationsTitle}</Eyebrow>
               <ul className="flex flex-wrap gap-2">
                 {applications.map((a) => (
@@ -123,7 +124,11 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
               </ul>
             </div>
           </div>
-          <div className="flex flex-wrap items-start gap-3 lg:col-start-1 lg:row-start-2">
+          <div
+            data-reveal
+            style={{ "--ri": 2 } as React.CSSProperties}
+            className="flex flex-wrap items-start gap-3 lg:col-start-1 lg:row-start-2"
+          >
             <ButtonLink href={`/contact?product=${p.slug}`} cursor="Quote">
               {s.quoteCta}
             </ButtonLink>
@@ -139,7 +144,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
         data-cursor="Next"
         className="group block border-t border-line px-5 py-20 md:px-10 md:py-28"
       >
-        <span className="mx-auto block max-w-[1800px]">
+        <span data-reveal className="mx-auto block max-w-[1800px]">
           <span className="mb-4 block font-mono text-xs tracking-[0.2em] text-ash-dim uppercase">
             {s.nextProduct}
           </span>

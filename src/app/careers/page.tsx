@@ -3,6 +3,8 @@ import { PageHero } from "@/components/sections/page-hero";
 import { CareerForm } from "@/components/forms/career-form";
 import { Placeholder } from "@/components/ui/placeholder";
 import { Eyebrow } from "@/components/ui/button";
+import { KineticHeading } from "@/components/motion/kinetic-heading";
+import { LineReveal } from "@/components/motion/line-reveal";
 import { content, site } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -19,12 +21,16 @@ export default function CareersPage() {
 
       <section className="px-5 pb-20 md:px-10 md:pb-28">
         <div className="mx-auto max-w-[1800px]">
-          <Eyebrow className="mb-8">{content.pages.careers.listingHeading}</Eyebrow>
+          <div data-reveal>
+            <Eyebrow className="mb-8">{content.pages.careers.listingHeading}</Eyebrow>
+          </div>
           {jobs.length ? (
             <ul className="border-t border-line">
-              {jobs.map((j) => (
+              {jobs.map((j, i) => (
                 <li
                   key={j.title}
+                  data-reveal
+                  style={{ "--ri": i } as React.CSSProperties}
                   className="grid gap-2 border-b border-line py-8 md:grid-cols-[1.5fr_1fr_1fr]"
                 >
                   <h2 className="font-display text-4xl">{j.title}</h2>
@@ -34,22 +40,25 @@ export default function CareersPage() {
               ))}
             </ul>
           ) : (
-            <div className="rounded-[28px] border border-line bg-ink-2 p-8 md:p-12">
-              <p className="max-w-2xl font-display text-3xl leading-tight md:text-4xl">
+            <div data-reveal className="rounded-[28px] border border-line bg-ink-2 p-8 md:p-12">
+              <LineReveal className="max-w-2xl font-display text-3xl leading-tight md:text-4xl">
                 {c.emptyState}
-              </p>
-              <Placeholder className="mt-8 max-w-xl" what={c.jobsPending} />
+              </LineReveal>
+              <div data-reveal style={{ "--ri": 2 } as React.CSSProperties}>
+                <Placeholder className="mt-8 max-w-xl" what={c.jobsPending} />
+              </div>
             </div>
           )}
         </div>
       </section>
 
-      <section aria-labelledby="apply" className="px-5 pb-28 md:px-10 md:pb-40">
+      <section aria-label={c.formTitle} className="px-5 pb-28 md:px-10 md:pb-40">
         <div className="mx-auto grid max-w-[1800px] gap-12 md:grid-cols-12">
-          <h2 id="apply" className="font-display text-6xl md:col-span-4 md:text-8xl">
-            {c.formTitle}
-          </h2>
-          <div className="md:col-span-8">
+          <KineticHeading
+            text={c.formTitle}
+            className="font-display text-6xl md:col-span-4 md:text-8xl"
+          />
+          <div data-reveal className="md:col-span-8">
             <CareerForm />
           </div>
         </div>

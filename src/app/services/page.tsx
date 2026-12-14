@@ -47,7 +47,7 @@ export default function ServicesPage() {
             const cls =
               "group grid items-center gap-x-6 gap-y-3 px-3 py-8 md:grid-cols-[2rem_1.2fr_1fr_18vw] md:px-5 md:py-10";
             return (
-              <li key={o.name} className="border-b border-line">
+              <li key={o.name} data-reveal className="border-b border-line">
                 {o.productSlug ? (
                   <TransitionLink
                     href={`/products/${o.productSlug}`}
