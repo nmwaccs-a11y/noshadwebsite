@@ -35,7 +35,11 @@ export function Cursor() {
         const t = e.target as HTMLElement;
         const labelled = t.closest<HTMLElement>("[data-cursor]");
         setLabel(labelled?.dataset.cursor ?? "");
-        setActive(!!t.closest("a, button, [role=button], input, textarea, select, label"));
+        setActive(
+          !!t.closest(
+            "a:not([data-cursor-compact]), button, [role=button], input, textarea, select, label",
+          ),
+        );
       };
       const hide = () => gsap.to([ring.current, dot.current], { opacity: 0, duration: 0.2 });
       const show = () => gsap.to([ring.current, dot.current], { opacity: 1, duration: 0.2 });

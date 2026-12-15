@@ -7,7 +7,8 @@ import { KineticHeading } from "@/components/motion/kinetic-heading";
 import { site } from "@/lib/content";
 
 export function HomeProcess() {
-  const [current, setCurrent] = useState(0);
+  const [selected, setCurrent] = useState<number | null>(null);
+  const current = selected ?? 0;
   const m = site.manufacturing;
   return (
     <section className="works-tour" aria-labelledby="tour-heading">
@@ -48,7 +49,11 @@ export function HomeProcess() {
           ))}
         </div>
         <div className="tour-photo">
-          <ProductPhoto key={current} slug={m.steps[current].image} />
+          <ProductPhoto
+            key={current}
+            slug={m.steps[current].image}
+            className={selected === null ? "" : "tour-arrive"}
+          />
         </div>
       </div>
     </section>

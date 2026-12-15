@@ -1138,7 +1138,7 @@ main article footer .font-display {
 }
 /* Shared interactions */
 @media (prefers-reduced-motion: no-preference) {
-  .tour-photo picture {
+  .tour-photo .tour-arrive {
     animation: tour-arrive 0.7s var(--ease-metal);
   }
   @keyframes tour-arrive {
@@ -1376,6 +1376,8 @@ body:has(
   gap: 14px;
 }
 .hx-top {
+  /* Keep the location and rule above the film's transparent edge during motion. */
+  z-index: 2;
   border-bottom: 1px solid var(--rule);
   padding-block: clamp(17px, 2.6svh, 36px);
 }
@@ -1873,7 +1875,7 @@ body:has(
     animation-duration: 0.6s;
     animation-delay: 0.12s;
   }
-  .tour-photo picture {
+  .tour-photo .tour-arrive {
     animation: hx-fade 0.4s var(--ease-metal);
   }
 }

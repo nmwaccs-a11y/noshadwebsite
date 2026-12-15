@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { TransitionLink } from "./transition-link";
@@ -9,6 +8,10 @@ import { MenuOverlay } from "./menu-overlay";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Wordmark } from "@/components/ui/wordmark";
 import { site } from "@/lib/content";
+
+const primaryLinks = site.nav.filter(({ href }) =>
+  ["/", "/products", "/manufacturing", "/contact"].includes(href),
+);
 
 export function SiteHeader() {
   const { scrollY } = useScroll();
@@ -21,10 +24,6 @@ export function SiteHeader() {
   const open = openOn === pathname;
   const setOpen = (v: boolean | ((o: boolean) => boolean)) =>
     setOpenOn((typeof v === "function" ? v(open) : v) ? pathname : null);
-
-  // The Our Story dropdown, also tied to the route it was opened on.
-  const [subOn, setSubOn] = useState<string | null>(null);
-  const subOpen = subOn === pathname;
 
   // "page" on the page itself, "true" on its section (e.g. a product page).
   const currentFor = (href: string) =>
@@ -57,93 +56,30 @@ export function SiteHeader() {
           aria-label="Primary"
           className="mx-auto flex h-[var(--header-h)] max-w-[1800px] items-center justify-between px-5 md:px-10"
         >
-          <TransitionLink href="/" aria-label="Noshad Group — home" className="relative z-[2]">
+          <TransitionLink
+            href="/"
+            aria-label="Noshad Group — home"
+            data-cursor-compact
+            className="relative z-[2]"
+          >
             <Wordmark />
           </TransitionLink>
 
-          <ul className="hidden items-center gap-5 text-sm font-medium lg:flex xl:gap-7">
-            {site.nav.map((link) =>
-              link.href === "/about" ? (
-                <li
-                  key={link.href}
-                  className="group/sub relative"
-                  onMouseLeave={() => setSubOn(null)}
-                  // Keyboard users: open when focus arrives, close when it leaves.
-                  onFocus={(e) => {
-                    if (e.target.matches(":focus-visible")) setSubOn(pathname);
-                  }}
-                  onBlur={(e) => {
-                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setSubOn(null);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Escape" && subOpen) {
-                      e.currentTarget.querySelector("button")?.focus();
-                      setSubOn(null);
-                    }
-                  }}
+          <ul className="hidden items-center gap-8 text-sm font-medium lg:flex xl:gap-12">
+            {primaryLinks.map((link) => (
+              <li key={link.href}>
+                <TransitionLink
+                  href={link.href}
+                  aria-current={currentFor(link.href)}
+                  className={linkCls}
                 >
-                  <span className="flex items-center gap-1">
-                    <TransitionLink
-                      href={link.href}
-                      aria-current={currentFor(link.href)}
-                      className={linkCls}
-                    >
-                      {link.label}
-                    </TransitionLink>
-                    <button
-                      type="button"
-                      aria-expanded={subOpen}
-                      aria-controls="nav-about"
-                      aria-label={`More in ${link.label}`}
-                      onClick={() => setSubOn(subOpen ? null : pathname)}
-                      className="grid size-6 place-items-center rounded-full hover:text-copper"
-                    >
-                      <ChevronDown
-                        aria-hidden
-                        size={14}
-                        className={`transition-transform duration-300 group-hover/sub:rotate-180 ${subOpen ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                  </span>
-                  {/* Opens on hover, when keyboard focus enters, or with the chevron button. */}
-                  <div
-                    id="nav-about"
-                    className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 transition-[opacity,translate] duration-300 ease-metal group-hover/sub:visible group-hover/sub:translate-y-0 group-hover/sub:opacity-100 ${
-                      subOpen
-                        ? "visible translate-y-0 opacity-100"
-                        : "invisible -translate-y-1 opacity-0"
-                    }`}
-                  >
-                    <ul className="min-w-52 rounded-2xl border border-line bg-ink p-2 shadow-[0_20px_40px_-20px_rgb(0_0_0_/_0.35)]">
-                      {site.navSecondary.map((sub) => (
-                        <li key={sub.href}>
-                          <TransitionLink
-                            href={sub.href}
-                            aria-current={currentFor(sub.href)}
-                            className="block rounded-xl px-4 py-2.5 whitespace-nowrap transition-colors hover:bg-ink-2 hover:text-copper aria-[current]:text-copper"
-                          >
-                            {sub.label}
-                          </TransitionLink>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </li>
-              ) : (
-                <li key={link.href}>
-                  <TransitionLink
-                    href={link.href}
-                    aria-current={currentFor(link.href)}
-                    className={linkCls}
-                  >
-                    {link.label}
-                  </TransitionLink>
-                </li>
-              ),
-            )}
+                  {link.label}
+                </TransitionLink>
+              </li>
+            ))}
           </ul>
           <div className="relative z-[2] flex items-center gap-3 md:gap-5">
-            <span className="hidden md:inline-block lg:hidden 2xl:inline-block">
+            <span className="hidden md:inline-block lg:hidden">
               <Magnetic>
                 <TransitionLink
                   href="/contact"

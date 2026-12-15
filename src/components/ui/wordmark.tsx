@@ -1,20 +1,20 @@
 import Image from "next/image";
+import styles from "./wordmark.module.css";
 
 export function Wordmark() {
   return (
-    <span className="flex items-center gap-2 bg-ink" aria-label="Noshad Metal Works">
+    <span className={styles.brand}>
       <Image
-        src="/copper/nmwlogo.jpg"
-        width={432}
-        height={432}
-        unoptimized
+        src="/copper/noshad-group.png"
+        width={192}
+        height={128}
         loading="eager"
         alt=""
-        className="h-11 w-14 object-cover mix-blend-multiply brightness-110 contrast-125"
+        className={styles.mark}
       />
-      <span className="flex flex-col gap-1">
-        <span className="font-display text-[1.45rem] leading-none tracking-[0.025em]">NOSHAD</span>
-        <span className="font-mono text-[0.56rem] leading-none tracking-[0.1em]">METAL WORKS</span>
+      <span className={styles.type}>
+        <span className={styles.name}>Noshad</span>
+        <span className={styles.subtitle}>Metal Works</span>
       </span>
     </span>
   );

@@ -1,0 +1,77 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--ash);
+  white-space: nowrap;
+}
+
+.mark {
+  width: 68px;
+  height: auto;
+  flex: none;
+}
+
+.type {
+  display: grid;
+  gap: 3px;
+  text-transform: uppercase;
+}
+
+.name {
+  font:
+    400 25px/1.12 var(--anton),
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  font:
+    600 10px/1.1 var(--plex),
+    sans-serif;
+  letter-spacing: 0.13em;
+}
+
+@media (max-width: 900px) {
+  .brand {
+    gap: 6px;
+  }
+  .mark {
+    width: 56px;
+  }
+  .type {
+    gap: 2px;
+  }
+  .name {
+    font-size: 22px;
+  }
+  .subtitle {
+    font-size: 9px;
+    letter-spacing: 0.11em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark {
+    transition: transform 480ms var(--ease-metal);
+  }
+  .name {
+    transition: color 320ms ease;
+  }
+  .brand:active .mark {
+    transform: scale(0.98);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .name {
+    color: var(--copper);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .brand:hover:not(:active) .mark {
+    transform: scale(1.04);
+  }
+}
