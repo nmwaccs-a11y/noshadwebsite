@@ -38,21 +38,21 @@ export function PageCurtain() {
           el.hidden = true;
         },
       })
-      .to(".pc-digit", { yPercent: -112, duration: 0.3, stagger: 0.04, ease: "power3.in" }, 0.05)
+      .to(".pc-digit", { yPercent: -112, duration: 0.18, stagger: 0.02, ease: "power3.in" }, 0)
       .to(
         ".pc-rule",
-        { scaleX: 0, transformOrigin: "100% 50%", duration: 0.28, ease: "power3.in" },
-        0.05,
+        { scaleX: 0, transformOrigin: "100% 50%", duration: 0.18, ease: "power3.in" },
+        0,
       )
       .to(
         ".pc-panel",
-        { clipPath: "inset(0% 0% 100% 0%)", duration: 0.45, ease: "expo.inOut" },
-        0.22,
+        { clipPath: "inset(0% 0% 100% 0%)", duration: 0.28, ease: "expo.inOut" },
+        0.08,
       )
       .to(
         ".pc-under",
-        { clipPath: "inset(0% 0% 100% 0%)", duration: 0.45, ease: "expo.inOut" },
-        0.27,
+        { clipPath: "inset(0% 0% 100% 0%)", duration: 0.28, ease: "expo.inOut" },
+        0.11,
       );
   };
 
@@ -85,19 +85,17 @@ export function PageCurtain() {
         .set(".pc-panel, .pc-under", { clipPath: "inset(100% 0% 0% 0%)" })
         .set(".pc-digit", { yPercent: 112 })
         .set(".pc-rule", { scaleX: 0, transformOrigin: "0% 50%" })
-        .to(".pc-under", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "expo.inOut" }, 0)
+        .to(".pc-under", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.22, ease: "expo.inOut" }, 0)
         // Request the next page as soon as the screen is covered, so it loads
         // while "76" plays.
-        .call(() => router.push(href), [], 0.42)
+        .call(() => router.push(href), [], 0.22)
         .to(
           ".pc-panel",
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.4, ease: "expo.inOut" },
-          0.04,
+          { clipPath: "inset(0% 0% 0% 0%)", duration: 0.22, ease: "expo.inOut" },
+          0.02,
         )
-        .to(".pc-digit", { yPercent: 0, duration: 0.45, stagger: 0.05, ease: "expo.out" }, 0.2)
-        .to(".pc-rule", { scaleX: 1, duration: 0.4, ease: "expo.out" }, 0.28)
-        // Let "76" be read for a moment before the next page is requested.
-        .to({}, { duration: 0.05 });
+        .to(".pc-digit", { yPercent: 0, duration: 0.28, stagger: 0.03, ease: "expo.out" }, 0.08)
+        .to(".pc-rule", { scaleX: 1, duration: 0.25, ease: "expo.out" }, 0.12);
     }
 
     function onClick(e: MouseEvent) {
