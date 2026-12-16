@@ -7,16 +7,24 @@ import { Placeholder } from "@/components/ui/placeholder";
 import { ButtonLink, Eyebrow } from "@/components/ui/button";
 import { TransitionLink } from "@/components/nav/transition-link";
 import { LineReveal } from "@/components/motion/line-reveal";
-import { categories, getProduct, products, productSummary, site } from "@/lib/content";
+import { productSummary } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
+import { baseContent } from "@/lib/content";
 import { JsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 
+// The shared layout reads the URL (header state, admin check). When a publish
+// from /admin revalidates this dynamic route, that can't be part of a static
+// shell, so let the route render on request instead of failing.
+export const instant = false;
+
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return baseContent.products.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/products/[slug]">): Promise<Metadata> {
+  const { getProduct, company } = await loadSite();
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
@@ -27,6 +35,7 @@ export async function generateMetadata({
         productSummary(p) + " Contact Noshad Metal Works in Gujranwala, Pakistan, for details.",
     },
     `/products/${p.slug}`,
+    company.groupName,
   );
 }
 
@@ -46,6 +55,7 @@ export default function ProductPage({ params }: PageProps<"/products/[slug]">) {
 }
 
 async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "params">) {
+  const { categories, getProduct, products, site } = await loadSite();
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) notFound();
@@ -61,7 +71,7 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
 
   return (
     <>
-      {!furnace && <JsonLd data={productJsonLd(p)} />}
+      {!furnace && <JsonLd data={await productJsonLd(p)} />}
       <PageHero
         title={p.name}
         crumbs={[
@@ -101,7 +111,15 @@ async function ProductDetails({ params }: Pick<PageProps<"/products/[slug]">, "p
                     </div>
                   ))}
                 </dl>
-                <Placeholder what={specNote ? `${s.pendingSpecs}. ${specNote}` : s.pendingSpecs} />
+                {typeof p.specs === "string" &&
+                p.specs.trim() &&
+                !p.specs.startsWith("NEEDS_CLIENT_INPUT") ? (
+                  <p className="whitespace-pre-line text-ash-dim">{p.specs}</p>
+                ) : (
+                  <Placeholder
+                    what={specNote ? `${s.pendingSpecs}. ${specNote}` : s.pendingSpecs}
+                  />
+                )}
               </div>
             )}
 

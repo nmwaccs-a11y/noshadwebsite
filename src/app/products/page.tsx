@@ -4,16 +4,20 @@ import { PageHero } from "@/components/sections/page-hero";
 import { ProductIndex } from "@/components/products/product-index";
 import { ButtonLink } from "@/components/ui/button";
 import { LineReveal } from "@/components/motion/line-reveal";
-import { site } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 import { pageMetadata, JsonLd, catalogueJsonLd } from "@/lib/seo";
 
-export const metadata = pageMetadata(site.products.meta, "/products");
+export async function generateMetadata() {
+  const { site, company } = await loadSite();
+  return pageMetadata(site.products.meta, "/products", company.groupName);
+}
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const { site } = await loadSite();
   const s = site.products;
   return (
     <PageShell>
-      <JsonLd data={catalogueJsonLd()} />
+      <JsonLd data={await catalogueJsonLd()} />
       <PageHero title={s.title} lead={s.lead} crumbs={[{ name: s.title, path: "/products" }]} />
       <section className="px-5 pb-24 md:px-10 md:pb-32">
         <div className="mx-auto max-w-[1800px]">

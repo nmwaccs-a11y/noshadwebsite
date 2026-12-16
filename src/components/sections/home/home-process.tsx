@@ -4,9 +4,10 @@ import { Plus } from "lucide-react";
 import { ProductPhoto } from "@/components/products/product-photo";
 import { ButtonLink, Eyebrow } from "@/components/ui/button";
 import { KineticHeading } from "@/components/motion/kinetic-heading";
-import { site } from "@/lib/content";
+import { useWebsiteContent } from "@/components/providers/website-content";
 
 export function HomeProcess() {
+  const { site } = useWebsiteContent();
   const [selected, setCurrent] = useState<number | null>(null);
   const current = selected ?? 0;
   const m = site.manufacturing;
@@ -52,6 +53,7 @@ export function HomeProcess() {
           <ProductPhoto
             key={current}
             slug={m.steps[current].image}
+            placement={"steps." + m.steps[current].key}
             className={selected === null ? "" : "tour-arrive"}
           />
         </div>

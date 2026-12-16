@@ -1,11 +1,15 @@
 import { PageShell } from "@/components/page-shell";
 import { ButtonLink } from "@/components/ui/button";
 import { KineticHeading } from "@/components/motion/kinetic-heading";
-import { site } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 
-export const metadata = site.notFound.meta;
+export async function generateMetadata() {
+  const { site } = await loadSite();
+  return site.notFound.meta;
+}
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { site } = await loadSite();
   const n = site.notFound;
   return (
     <PageShell>

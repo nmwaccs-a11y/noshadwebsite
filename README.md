@@ -43,7 +43,13 @@ All optional. The site runs with none of them.
 
 ## 3. Editing content
 
-**All text lives in [`content/site-data.json`](content/site-data.json).** No text is hard-coded in components.
+The site starts with [`content/site-data.json`](content/site-data.json). You can publish edits to that content from `/admin`.
+
+- Run `npm run admin:setup` to create a private access key in `.env.local`. Restart Next.js, open `/admin`, and enter that key.
+- Edit a section and choose **Publish changes**. Local publications are saved in `.site-content.json`, which is excluded from Git.
+- On Vercel, run [the content migration](supabase/migrations/20261216000000_website_content.sql) in your Supabase project and configure `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and a separately generated `NMW_ADMIN_ACCESS_KEY` as server environment variables. The service role key and admin key stay private. Redeploy to apply the settings.
+- **Images.** Every photo on the site can be replaced, removed or reset from the editor: each page's top image is in that page's section, shared photos (used on several pages) are under **Photo library**, and the logo is under **Shared settings**. Team photos and the CEO portrait show initials until a photo is uploaded. Uploads (JPEG, PNG, WebP or AVIF, up to 8 MB) are re-encoded to WebP at 640, 1280 and 2400px. Locally they are stored in `.uploads/` (excluded from Git) and served from `/uploads/`; with Supabase they go to the public `website-media` bucket ([migration](supabase/migrations/20261217000000_website_media.sql)). An image only appears on the site once you publish, and files a publish no longer uses are deleted. The hero film and 3D model are not editable here.
+- The editor covers the existing page and product records. Route identifiers stay fixed. Publishing affects the connected environment only.
 
 - Every text field has an `original` (verbatim from the old site) and a `rewrite`. The site shows `rewrite` when it exists, otherwise `original`. To go back to the old wording, delete the `rewrite`.
 - `site.*` holds the interface copy (navigation, page titles, buttons, the manufacturing steps, footer).

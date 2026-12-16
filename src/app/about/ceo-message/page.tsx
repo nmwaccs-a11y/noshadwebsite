@@ -4,13 +4,22 @@ import { LineReveal } from "@/components/motion/line-reveal";
 import { KineticHeading } from "@/components/motion/kinetic-heading";
 import { Placeholder } from "@/components/ui/placeholder";
 import { ButtonLink } from "@/components/ui/button";
-import { content, copy, site } from "@/lib/content";
+import { copy } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 import { pageMetadata } from "@/lib/seo";
+import { uploadSrcSet } from "@/lib/media";
 
-export const metadata = pageMetadata(site.ceo.meta, "/about/ceo-message");
+export async function generateMetadata() {
+  const { site, company } = await loadSite();
+  return pageMetadata(site.ceo.meta, "/about/ceo-message", company.groupName);
+}
 
-export default function CeoMessagePage() {
+export default async function CeoMessagePage() {
+  const { content, site } = await loadSite();
   const c = content.pages.ceoMessage;
+  // Uploaded in /admin (media.ceoPortrait); until then a monogram stands in.
+  const portrait = content.media.ceoPortrait;
+  const hasPortrait = Boolean(portrait.src && !portrait.removed);
   const initials = c.author.name
     .split(" ")
     .filter((w) => w !== "Haji")
@@ -41,9 +50,21 @@ export default function CeoMessagePage() {
       <section className="px-5 pb-28 md:px-10 md:pb-40">
         <div className="mx-auto grid max-w-[1800px] gap-14 md:grid-cols-12">
           <aside className="md:sticky md:top-28 md:col-span-4 md:self-start">
-            {/* Portrait pending: a monogram stands in (old photo not reused). */}
             <div className="relative mb-6 grid aspect-[4/5] place-items-center overflow-hidden rounded-[28px] border border-line bg-ink-2">
+              {hasPortrait && (
+                // eslint-disable-next-line @next/next/no-img-element -- portrait uploaded in /admin
+                <img
+                  src={portrait.src}
+                  srcSet={uploadSrcSet(portrait.src)}
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  width={portrait.width || 1200}
+                  height={portrait.height || 1500}
+                  alt={portrait.alt || c.author.name}
+                  className="absolute inset-0 size-full object-cover"
+                />
+              )}
               <span
+                hidden={hasPortrait}
                 aria-hidden
                 className="text-copper-sheen font-display text-[9rem] leading-none italic"
               >
@@ -54,7 +75,9 @@ export default function CeoMessagePage() {
                 className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(60%_70%_at_50%_100%,rgb(217_135_78_/_0.25),transparent_70%)]"
               />
             </div>
-            <Placeholder what={c.portraitNote.replace("NEEDS_CLIENT_INPUT — ", "")} />
+            {!hasPortrait && (
+              <Placeholder what={c.portraitNote.replace("NEEDS_CLIENT_INPUT — ", "")} />
+            )}
           </aside>
 
           <article className="space-y-7 text-lg leading-relaxed text-ash-dim md:col-span-7 md:col-start-6 md:text-xl">

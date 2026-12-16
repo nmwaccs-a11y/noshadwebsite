@@ -3,9 +3,10 @@ import { KineticHeading } from "@/components/motion/kinetic-heading";
 import { LineReveal } from "@/components/motion/line-reveal";
 import { CountUp } from "@/components/motion/count-up";
 import { ButtonLink, Eyebrow } from "@/components/ui/button";
-import { facts, site } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 
-export function HomeQuality() {
+export async function HomeQuality() {
+  const { site } = await loadSite();
   const h = site.home;
   return (
     <section className="quality-scene relative overflow-hidden px-5 py-28 md:px-10 md:py-40">
@@ -16,6 +17,7 @@ export function HomeQuality() {
       <div className="relative mx-auto grid max-w-[1800px] gap-10 md:grid-cols-12">
         <ProductPhoto
           slug="portrait"
+          placement="home.quality"
           sizes="(max-width: 767px) 90vw, 32vw"
           className="quality-photo md:col-span-4"
         />
@@ -39,7 +41,8 @@ export function HomeQuality() {
 }
 
 /** Count-ups use only the real figures listed in content `facts`. */
-export function HomeFacts() {
+export async function HomeFacts() {
+  const { facts, site } = await loadSite();
   return (
     <section aria-labelledby="facts-title" className="px-5 pb-28 md:px-10 md:pb-40">
       <div className="mx-auto max-w-[1800px]">
@@ -64,7 +67,8 @@ export function HomeFacts() {
   );
 }
 
-export function InstitutionQuote() {
+export async function InstitutionQuote() {
+  const { site } = await loadSite();
   return (
     <section className="px-5 pb-32 md:px-10 md:pb-48">
       <figure className="mx-auto max-w-[1400px] text-center">

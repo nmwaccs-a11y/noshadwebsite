@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
-import { site } from "@/lib/content";
+import { useWebsiteContent } from "@/components/providers/website-content";
 
 /**
  * First-visit intro: a molten bead draws a wire across the screen and
@@ -13,6 +13,7 @@ import { site } from "@/lib/content";
  * rendered underneath, so the intro never delays content.
  */
 export function Preloader() {
+  const { site } = useWebsiteContent();
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

@@ -6,12 +6,17 @@ import { TransitionLink } from "@/components/nav/transition-link";
 import { Placeholder } from "@/components/ui/placeholder";
 import { ButtonLink } from "@/components/ui/button";
 import { ProductPhoto } from "@/components/products/product-photo";
-import { content, copy, site } from "@/lib/content";
+import { copy } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata(site.services.meta, "/services");
+export async function generateMetadata() {
+  const { site, company } = await loadSite();
+  return pageMetadata(site.services.meta, "/services", company.groupName);
+}
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { content, site } = await loadSite();
   const s = content.pages.services;
   return (
     <PageShell>

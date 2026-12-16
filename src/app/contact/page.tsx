@@ -7,21 +7,17 @@ import { MapFacade } from "@/components/contact/map-facade";
 import { Placeholder } from "@/components/ui/placeholder";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Eyebrow } from "@/components/ui/button";
-import {
-  company,
-  emails,
-  map,
-  mapsLink,
-  phones,
-  showPlaceholders,
-  site,
-  whatsappUrl,
-} from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata(site.contact.meta, "/contact");
+export async function generateMetadata() {
+  const { site, company } = await loadSite();
+  return pageMetadata(site.contact.meta, "/contact", company.groupName);
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { company, emails, map, mapsLink, phones, showPlaceholders, site, whatsappUrl } =
+    await loadSite();
   const c = site.contact;
   return (
     <PageShell>

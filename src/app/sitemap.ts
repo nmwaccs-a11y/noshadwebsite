@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
-import { products, siteUrl } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { products, siteUrl } = await loadSite();
   const pages = [
     "",
     "/about",

@@ -7,13 +7,13 @@ import { TransitionLink } from "./transition-link";
 import { MenuOverlay } from "./menu-overlay";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Wordmark } from "@/components/ui/wordmark";
-import { site } from "@/lib/content";
-
-const primaryLinks = site.nav.filter(({ href }) =>
-  ["/", "/products", "/manufacturing", "/contact"].includes(href),
-);
+import { useWebsiteContent } from "@/components/providers/website-content";
 
 export function SiteHeader() {
+  const { site } = useWebsiteContent();
+  const primaryLinks = site.nav.filter(({ href }) =>
+    ["/", "/products", "/manufacturing", "/contact"].includes(href),
+  );
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);

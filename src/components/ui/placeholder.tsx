@@ -1,4 +1,6 @@
-import { showPlaceholders, site } from "@/lib/content";
+"use client";
+
+import { useWebsiteContent } from "@/components/providers/website-content";
 
 /**
  * Clearly labelled gap where the client still has to supply content.
@@ -6,6 +8,7 @@ import { showPlaceholders, site } from "@/lib/content";
  * site.settings.showPlaceholders is false.
  */
 export function Placeholder({ what, className = "" }: { what: string; className?: string }) {
+  const { showPlaceholders, site } = useWebsiteContent();
   if (!showPlaceholders) return null;
   return (
     <div

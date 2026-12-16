@@ -2,7 +2,7 @@
 
 import { deliver } from "@/lib/mailer";
 import { isSpam } from "@/lib/spam";
-import { getProduct } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 import {
   applicationSchema,
   CV_MAX_BYTES,
@@ -18,6 +18,7 @@ const fields = (form: FormData, keys: string[]) =>
 const SILENT_OK: FormResult = { ok: true, delivered: false };
 
 export async function submitEnquiry(form: FormData): Promise<FormResult> {
+  const { getProduct } = await loadSite();
   if (await isSpam(form)) return SILENT_OK;
   const parsed = enquirySchema.safeParse(
     fields(form, ["type", "name", "company", "email", "phone", "product", "quantity", "message"]),

@@ -7,12 +7,14 @@ import { TransitionLink } from "@/components/nav/transition-link";
 import { ProductPhoto } from "@/components/products/product-photo";
 import { KineticHeading } from "@/components/motion/kinetic-heading";
 import { ButtonLink, Eyebrow } from "@/components/ui/button";
-import { products, productSummary, site, categories } from "@/lib/content";
+import { productSummary } from "@/lib/content";
+import { useWebsiteContent } from "@/components/providers/website-content";
 
 /**
  * Short screens and reduced motion use native swipe and scroll snapping.
  */
 export function ProductReel() {
+  const { products, site, categories } = useWebsiteContent();
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const h = site.home;

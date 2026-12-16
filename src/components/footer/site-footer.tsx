@@ -6,13 +6,14 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 import { TransitionLink } from "@/components/nav/transition-link";
 import { ButtonLink } from "@/components/ui/button";
-import { site, company, phones, emails, primaryAddress } from "@/lib/content";
+import { useWebsiteContent } from "@/components/providers/website-content";
 
 /**
  * The final scene: the wire returns to the furnace. A huge wordmark rises
  * out of a molten glow as you reach the end of every page.
  */
 export function SiteFooter() {
+  const { site, company, phones, emails, primaryAddress } = useWebsiteContent();
   const root = useRef<HTMLElement>(null);
 
   useGSAP(

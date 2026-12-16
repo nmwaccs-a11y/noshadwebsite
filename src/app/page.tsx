@@ -6,12 +6,16 @@ import { ProductReel } from "@/components/sections/home/product-reel";
 import { HomeQuality, HomeFacts, InstitutionQuote } from "@/components/sections/home/quality-facts";
 import { Marquee } from "@/components/motion/marquee";
 import { WireLine } from "@/components/motion/wire-line";
-import { applications, site } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata(site.home.meta, "/");
+export async function generateMetadata() {
+  const { site, company } = await loadSite();
+  return pageMetadata(site.home.meta, "/", company.groupName);
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { applications, site } = await loadSite();
   return (
     <PageShell>
       <HomeHero />

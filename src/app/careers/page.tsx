@@ -5,14 +5,18 @@ import { Placeholder } from "@/components/ui/placeholder";
 import { Eyebrow } from "@/components/ui/button";
 import { KineticHeading } from "@/components/motion/kinetic-heading";
 import { LineReveal } from "@/components/motion/line-reveal";
-import { content, site } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata(site.careers.meta, "/careers");
+export async function generateMetadata() {
+  const { site, company } = await loadSite();
+  return pageMetadata(site.careers.meta, "/careers", company.groupName);
+}
 
 type Job = { title: string; location?: string; type?: string; description?: string };
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const { content, site } = await loadSite();
   const c = site.careers;
   const jobs = content.pages.careers.jobs as Job[];
   return (
@@ -36,6 +40,7 @@ export default function CareersPage() {
                   <h2 className="font-display text-4xl">{j.title}</h2>
                   <p className="text-ash-dim">{j.location}</p>
                   <p className="text-ash-dim">{j.type}</p>
+                  {j.description && <p className="text-ash-dim md:col-span-3">{j.description}</p>}
                 </li>
               ))}
             </ul>

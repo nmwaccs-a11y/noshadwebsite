@@ -1,5 +1,6 @@
 import { ProductCloseup } from "@/components/products/product-closeup";
 import { ProductPhoto } from "@/components/products/product-photo";
+import { pageImages, pageKeyFor } from "@/lib/media";
 import type { ReactNode } from "react";
 import { KineticHeading } from "@/components/motion/kinetic-heading";
 import { TransitionLink } from "@/components/nav/transition-link";
@@ -8,7 +9,7 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/seo";
 type Crumb = { name: string; path: string };
 
 /** Opening scene for inner pages: breadcrumb, kinetic title, lead. */
-export function PageHero({
+export async function PageHero({
   title,
   lead,
   crumbs,
@@ -22,21 +23,13 @@ export function PageHero({
   children?: ReactNode;
 }) {
   const path = crumbs[crumbs.length - 1].path;
-  const artwork: Record<string, string> = {
-    "/about": "ribbon",
-    "/about/team": "detail",
-    "/about/ceo-message": "lab",
-    "/products": "stock",
-    "/careers": "copper-wire",
-    "/contact": "stock",
-    "/manufacturing": "detail",
-    "/services": "motor",
-  };
-  const image = artwork[path] ?? path.split("/").pop()!;
+  // Each page's top image can be replaced or removed in /admin (media.pages).
+  const pageKey = pageKeyFor(path);
+  const image = pageKey ? pageImages[pageKey].image : path.split("/").pop()!;
   const trail = [{ name: "Home", path: "/" }, ...crumbs];
   return (
     <section className="inside-cover">
-      <JsonLd data={breadcrumbJsonLd(trail)} />
+      <JsonLd data={await breadcrumbJsonLd(trail)} />
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 h-[60vh] w-[90vw] -translate-x-1/2 bg-[radial-gradient(50%_50%_at_50%_0%,rgb(217_135_78_/_0.14),transparent_70%)]"
@@ -81,7 +74,12 @@ export function PageHero({
       {path.startsWith("/products/") ? (
         <ProductCloseup slug={image} name={title} />
       ) : (
-        <ProductPhoto slug={image} className="inside-photo" eager />
+        <ProductPhoto
+          slug={image}
+          placement={pageKey && "pages." + pageKey}
+          className="inside-photo"
+          eager
+        />
       )}
     </section>
   );

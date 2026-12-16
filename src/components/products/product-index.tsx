@@ -5,12 +5,14 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { TransitionLink } from "@/components/nav/transition-link";
 import { ProductPhoto } from "./product-photo";
-import { categories, products, productSummary, site, type CategorySlug } from "@/lib/content";
+import { productSummary, type CategorySlug } from "@/lib/content";
+import { useWebsiteContent } from "@/components/providers/website-content";
 
 type Filter = "all" | CategorySlug;
 const noop = () => () => {};
 
 export function ProductIndex() {
+  const { categories, products, site } = useWebsiteContent();
   // ?category= is read from the URL on the client only (server snapshot is
   // empty), so the full list is prerendered for SEO; a click overrides it.
   const search = useSyncExternalStore(

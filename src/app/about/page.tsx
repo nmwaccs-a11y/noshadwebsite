@@ -6,12 +6,17 @@ import { LineReveal } from "@/components/motion/line-reveal";
 import { WireLine } from "@/components/motion/wire-line";
 import { ButtonLink, Eyebrow } from "@/components/ui/button";
 import { TransitionLink } from "@/components/nav/transition-link";
-import { applications, content, copy, site } from "@/lib/content";
+import { copy } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = pageMetadata(site.about.meta, "/about");
+export async function generateMetadata() {
+  const { site, company } = await loadSite();
+  return pageMetadata(site.about.meta, "/about", company.groupName);
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { applications, content, site } = await loadSite();
   const a = site.about;
   const pd = a.profileDownload;
   const [origin, uses, quality, promise] = content.pages.profile.paragraphs;

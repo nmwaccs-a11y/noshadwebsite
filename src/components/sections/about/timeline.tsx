@@ -4,7 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import { motion, useMotionValue, animate, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Placeholder } from "@/components/ui/placeholder";
-import { showPlaceholders } from "@/lib/content";
+import { useWebsiteContent } from "@/components/providers/website-content";
 
 type Item = { year: string; title: string; body: string };
 
@@ -21,6 +21,7 @@ export function Timeline({
   hint: string;
   pending: string;
 }) {
+  const { showPlaceholders } = useWebsiteContent();
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLOListElement>(null);
   const x = useMotionValue(0);

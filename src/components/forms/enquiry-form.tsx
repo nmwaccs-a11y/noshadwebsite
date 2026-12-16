@@ -7,10 +7,11 @@ import { motion } from "motion/react";
 import { Field, Area, SpamTraps, SubmitButton } from "./field";
 import { submitEnquiry } from "@/app/actions/forms";
 import { enquirySchema, type EnquiryInput } from "@/lib/validation/forms";
-import { products } from "@/lib/content";
+import { useWebsiteContent } from "@/components/providers/website-content";
 
 /** Enquiry / quotation form. ?product=<slug> preselects the product. */
 export function EnquiryForm() {
+  const { products } = useWebsiteContent();
   const [pending, start] = useTransition();
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
 
@@ -34,7 +35,7 @@ export function EnquiryForm() {
       setValue("product", pre);
       setValue("type", "quote");
     }
-  }, [setValue]);
+  }, [products, setValue]);
 
   const onSubmit = handleSubmit((data, e) => {
     const form = new FormData(e?.target as HTMLFormElement);

@@ -92,6 +92,7 @@ export function ProcessStory({ steps, pending }: { steps: Step[]; pending: strin
               </div>
               <ProductPhoto
                 slug={art[s.key]}
+                placement={"steps." + s.key}
                 className="mx-auto w-full max-w-[min(840px,105svh)] text-copper"
               />
             </li>

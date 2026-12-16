@@ -2,9 +2,10 @@ import { TransitionLink } from "@/components/nav/transition-link";
 import { ProductPhoto } from "@/components/products/product-photo";
 import { KineticHeading } from "@/components/motion/kinetic-heading";
 import { ButtonLink, Eyebrow } from "@/components/ui/button";
-import { site } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 
-export function HomeStory() {
+export async function HomeStory() {
+  const { site } = await loadSite();
   const h = site.home;
   return (
     <section id="our-story" className="origin-scene" aria-labelledby="origin-heading">
@@ -15,8 +16,8 @@ export function HomeStory() {
         data-cursor="Read"
         data-reveal
       >
-        <ProductPhoto slug="motor" />
-        <ProductPhoto slug="detail" alt="" className="origin-detail" />
+        <ProductPhoto slug="motor" placement="home.story" />
+        <ProductPhoto slug="detail" placement="home.storyDetail" alt="" className="origin-detail" />
       </TransitionLink>
       <div className="origin-copy">
         <Eyebrow>{h.storyEyebrow}</Eyebrow>

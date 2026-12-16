@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { ProductPhoto } from "@/components/products/product-photo";
+import { pageKeyFor } from "@/lib/media";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { TransitionLink } from "./transition-link";
-import { site, phones, emails, primaryAddress } from "@/lib/content";
+import { useWebsiteContent } from "@/components/providers/website-content";
 import { getLenis } from "@/lib/lenis";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -91,6 +92,7 @@ const photos: Record<string, string> = {
 };
 
 function MenuContent({ onClose }: { onClose: () => void }) {
+  const { site, phones, emails, primaryAddress } = useWebsiteContent();
   const pathname = usePathname();
   const reduce = useReducedMotion();
   const [preview, setPreview] = useState(pathname);
@@ -156,6 +158,11 @@ function MenuContent({ onClose }: { onClose: () => void }) {
             >
               <ProductPhoto
                 slug={photos[preview] ?? "stock"}
+                placement={
+                  preview === "/"
+                    ? "home.story"
+                    : pageKeyFor(preview) && "pages." + pageKeyFor(preview)
+                }
                 alt=""
                 sizes="(min-width: 1600px) 560px, 35vw"
               />

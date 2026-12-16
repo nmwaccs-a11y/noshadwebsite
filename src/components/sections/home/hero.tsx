@@ -5,9 +5,7 @@ import { useHeroFilm } from "./hero-film";
 import { ButtonLink } from "@/components/ui/button";
 import { TransitionLink } from "@/components/nav/transition-link";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { getProduct, site } from "@/lib/content";
-
-const wire = getProduct("enameled-copper-wire")!;
+import { useWebsiteContent } from "@/components/providers/website-content";
 
 // Move only the glyphs, leaving each word's pointer target and scroll transform stable.
 function TitleWord({ text, className }: { text: string; className: string }) {
@@ -58,6 +56,8 @@ function TitleWord({ text, className }: { text: string; className: string }) {
 }
 
 export function HomeHero() {
+  const { getProduct, site } = useWebsiteContent();
+  const wire = getProduct("enameled-copper-wire")!;
   const root = useRef<HTMLElement>(null);
   const { film, control } = useHeroFilm();
   const h = site.home;

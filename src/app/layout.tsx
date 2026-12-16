@@ -1,12 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { SmoothScroll } from "@/components/providers/smooth-scroll";
-import { SiteHeader } from "@/components/nav/site-header";
-import { Cursor } from "@/components/cursor/cursor";
-import { ScrollReveal } from "@/components/motion/scroll-reveal";
-import { Preloader } from "@/components/intro/preloader";
+import { PublicSite } from "@/components/providers/public-site";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
-import { company, site, siteUrl } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 import "./globals.css";
 
 const sans = localFont({
@@ -32,23 +28,27 @@ const accent = localFont({
   weight: "500",
   style: "italic",
 });
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: { default: site.home.meta.title, template: `%s — ${company.groupName}` },
-  description: site.home.meta.description,
-  applicationName: company.groupName,
-  openGraph: { type: "website", siteName: company.groupName, locale: "en_PK" },
-  twitter: { card: "summary_large_image" },
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { company, site, siteUrl } = await loadSite();
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: site.home.meta.title, template: `%s — ${company.groupName}` },
+    description: site.home.meta.description,
+    applicationName: company.groupName,
+    openGraph: { type: "website", siteName: company.groupName, locale: "en_PK" },
+    twitter: { card: "summary_large_image" },
+    alternates: { canonical: "/" },
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#f4f2ec", colorScheme: "light" };
 
 // Runs before first paint: decide whether the intro plays (first visit this
 // session, motion allowed) so it never flashes for anyone else.
-const introScript = `try{if(!sessionStorage.getItem('noshad-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.intro=''}catch(e){}`;
+const introScript = String.raw`try{if(!/^\/admin(?:\/|$)/.test(location.pathname)&&!sessionStorage.getItem('noshad-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.dataset.intro=''}catch(e){}`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { content } = await loadSite();
   return (
     <html
       lang="en-PK"
@@ -57,22 +57,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
-        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={await organizationJsonLd()} />
       </head>
       <body>
-        <a
-          href="#main"
-          className="fixed top-3 left-3 z-[200] -translate-y-20 rounded-full bg-copper px-4 py-2 text-ink focus:translate-y-0"
-        >
-          Skip to content
-        </a>
-        <Preloader />
-        <SmoothScroll>
-          <SiteHeader />
-          {children}
-        </SmoothScroll>
-        <Cursor />
-        <ScrollReveal />
+        <PublicSite content={content}>{children}</PublicSite>
       </body>
     </html>
   );

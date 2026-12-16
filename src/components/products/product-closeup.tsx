@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { Expand, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useRef, useState } from "react";
-import { ProductPhoto, studioImage } from "./product-photo";
+import { ProductPhoto, useSiteImage } from "./product-photo";
 
 export function ProductCloseup({ slug, name }: { slug: string; name: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const image = useSiteImage(slug);
 
   function toggleZoom() {
     setZoomed(!zoomed);
@@ -24,6 +25,9 @@ export function ProductCloseup({ slug, name }: { slug: string; name: string }) {
       });
     }
   }
+
+  if (image.kind === "removed") return null;
+  const full = image.kind === "upload" ? image.src : `/copper/${image.key}.webp`;
 
   return (
     <>
@@ -77,9 +81,9 @@ export function ProductCloseup({ slug, name }: { slug: string; name: string }) {
               <Image
                 unoptimized
                 loading="eager"
-                src={`/copper/${studioImage(slug)}.webp`}
-                width={3840}
-                height={2560}
+                src={full}
+                width={image.kind === "upload" ? image.width : 3840}
+                height={image.kind === "upload" ? image.height : 2560}
                 alt={name}
                 className={
                   zoomed

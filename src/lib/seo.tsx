@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import {
-  company,
-  phones,
-  emails,
-  map,
-  siteUrl,
-  type Product,
-  productSummary,
-  products,
-} from "@/lib/content";
+import { type Product, productSummary } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 
 /** Per-page metadata with canonical URL and Open Graph, from the content file. */
-export function pageMetadata(meta: { title: string; description: string }, path: string): Metadata {
+export function pageMetadata(
+  meta: { title: string; description: string },
+  path: string,
+  groupName: string,
+): Metadata {
   const title = meta.title + " | Noshad Metal Works";
   const description = meta.description;
   const productPage = path.startsWith("/products/");
@@ -32,7 +28,7 @@ export function pageMetadata(meta: { title: string; description: string }, path:
       title,
       description,
       url: path,
-      siteName: company.groupName,
+      siteName: groupName,
       type: "website",
       locale: "en_PK",
     },
@@ -45,14 +41,14 @@ export function pageMetadata(meta: { title: string; description: string }, path:
   };
 }
 
-const orgId = `${siteUrl}/#organization`;
-
 /** Organization + LocalBusiness graph. Only facts from the scraped site. */
-export function organizationJsonLd() {
+export async function organizationJsonLd() {
+  const { company, primaryAddress, phones, emails, map, siteUrl } = await loadSite();
+  const orgId = `${siteUrl}/#organization`;
   const address = {
     "@type": "PostalAddress",
-    streetAddress: "Main Sheikhupura Road, Mian Sansi",
-    addressLocality: "Gujranwala",
+    streetAddress: primaryAddress,
+    addressLocality: company.location.city,
     addressRegion: "Punjab",
     addressCountry: "PK",
   };
@@ -99,7 +95,8 @@ export function organizationJsonLd() {
   };
 }
 
-export function productJsonLd(p: Product) {
+export async function productJsonLd(p: Product) {
+  const { company, siteUrl } = await loadSite();
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -114,7 +111,8 @@ export function productJsonLd(p: Product) {
   };
 }
 
-export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+export async function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  const { siteUrl } = await loadSite();
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -137,7 +135,8 @@ export function JsonLd({ data }: { data: object }) {
   );
 }
 
-export function catalogueJsonLd() {
+export async function catalogueJsonLd() {
+  const { products, siteUrl } = await loadSite();
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",

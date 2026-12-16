@@ -271,7 +271,10 @@
   "company": {
     "groupName": "Noshad Group of Companies",
     "legalEntity": "Noshad Metal Works (Pvt) Ltd",
-    "alternateNames": ["Noshad Group Of Industries", "Noshad Metal Works"],
+    "alternateNames": [
+      "Noshad Group Of Industries",
+      "Noshad Metal Works"
+    ],
     "founded": 1976,
     "incorporated": 1995,
     "foundedAs": "a small firm",
@@ -304,7 +307,10 @@
           "display": "(055) 4223676"
         }
       ],
-      "emails": ["info@noshadgroup.com.pk", "noshadmetal@yahoo.com"],
+      "emails": [
+        "info@noshadgroup.com.pk",
+        "noshadmetal@yahoo.com"
+      ],
       "whatsapp": "NEEDS_CLIENT_INPUT — confirm which number (if any) is on WhatsApp",
       "openingHours": "NEEDS_CLIENT_INPUT — old site shows an 'Opening Hours' heading with no hours"
     },
@@ -514,63 +520,117 @@
         {
           "name": "Noshad Ahmed",
           "role": "CEO",
-          "photo": null,
+          "photo": {
+            "src": "",
+            "alt": "",
+            "removed": false,
+            "width": 0,
+            "height": 0
+          },
           "originalPhoto": "images/noshad sb pictures (2).jpg",
           "photoStatus": "BROKEN_ON_LIVE_SITE"
         },
         {
           "name": "Irshad Ahmed",
           "role": "Director",
-          "photo": null,
+          "photo": {
+            "src": "",
+            "alt": "",
+            "removed": false,
+            "width": 0,
+            "height": 0
+          },
           "originalPhoto": "images/WhatsApp Image 2024-07-07 at 2.35.45 PM.jpeg",
           "photoStatus": "BROKEN_ON_LIVE_SITE"
         },
         {
           "name": "Riaz Ahmed",
           "role": "Director",
-          "photo": null,
+          "photo": {
+            "src": "",
+            "alt": "",
+            "removed": false,
+            "width": 0,
+            "height": 0
+          },
           "originalPhoto": "images/WhatsApp Image 2024-07-07 at 3.15.50 PM.jpeg",
           "photoStatus": "BROKEN_ON_LIVE_SITE"
         },
         {
           "name": "Muhammad Abdullah",
           "role": "Managing Director (International Relations)",
-          "photo": null,
+          "photo": {
+            "src": "",
+            "alt": "",
+            "removed": false,
+            "width": 0,
+            "height": 0
+          },
           "originalPhoto": "images/WhatsApp Image 2024-07-07 at 2.58.39 PM (1).jpeg",
           "photoStatus": "BROKEN_ON_LIVE_SITE"
         },
         {
           "name": "Muhammad Hamza",
           "role": "Managing Director (Imports & Export)",
-          "photo": null,
+          "photo": {
+            "src": "",
+            "alt": "",
+            "removed": false,
+            "width": 0,
+            "height": 0
+          },
           "originalPhoto": "images/WhatsApp Image 2024-07-07 at 3.21.03 PM.jpeg",
           "photoStatus": "BROKEN_ON_LIVE_SITE"
         },
         {
           "name": "Muhammad Tayyab",
           "role": "Managing Director (Purchase)",
-          "photo": null,
+          "photo": {
+            "src": "",
+            "alt": "",
+            "removed": false,
+            "width": 0,
+            "height": 0
+          },
           "originalPhoto": "images/WhatsApp Image 2024-07-07 at 3.18.08 PM (1).jpeg",
           "photoStatus": "BROKEN_ON_LIVE_SITE"
         },
         {
           "name": "Abdul Muheet",
           "role": "Managing Director (Marketing & Operations)",
-          "photo": null,
+          "photo": {
+            "src": "",
+            "alt": "",
+            "removed": false,
+            "width": 0,
+            "height": 0
+          },
           "originalPhoto": "images/WhatsApp Image 2024-07-09 at 6.15.28 PM.jpeg",
           "photoStatus": "BROKEN_ON_LIVE_SITE"
         },
         {
           "name": "Umair Irshad",
           "role": "Managing Director (Sales)",
-          "photo": null,
+          "photo": {
+            "src": "",
+            "alt": "",
+            "removed": false,
+            "width": 0,
+            "height": 0
+          },
           "originalPhoto": "images/WhatsApp Image 2024-07-09 at 6.26.07 PM.jpeg",
           "photoStatus": "BROKEN_ON_LIVE_SITE"
         },
         {
           "name": "Muhammad Bilal",
           "role": "Managing Director (Sales)",
-          "photo": null,
+          "photo": {
+            "src": "",
+            "alt": "",
+            "removed": false,
+            "width": 0,
+            "height": 0
+          },
           "originalPhoto": "images/WhatsApp Image 2024-07-09 at 6.24.28 PM.jpeg",
           "photoStatus": "BROKEN_ON_LIVE_SITE"
         }
@@ -643,7 +703,12 @@
       "heading": "Contact us",
       "formHeading": "Send us a message",
       "infoHeading": "get in touch",
-      "oldFormFields": ["Your Name", "Phone Number", "Email Adress", "Massege"],
+      "oldFormFields": [
+        "Your Name",
+        "Phone Number",
+        "Email Adress",
+        "Massege"
+      ],
       "oldTagline": {
         "original": "10 Years Of Experience!",
         "_status": "TEMPLATE_FILLER — contradicts 1976; not used"
@@ -671,7 +736,10 @@
       "searchTitle": "Copper Bus Bar Manufacturer in Pakistan",
       "overview": "Copper bus bars carry current between connections in power distribution systems.",
       "buyerGuide": "Flat copper bus bars provide a broad contact surface for electrical connections. For a quote, send the width, thickness, length and number of bars your project requires.",
-      "uses": ["Power distribution","Electrical connections"],
+      "uses": [
+        "Power distribution",
+        "Electrical connections"
+      ],
       "category": "products",
       "oldUrl": "/detail.php?id=MQ==",
       "summary": {
@@ -695,8 +763,15 @@
       "searchTitle": "Enamelled Copper Wire in Pakistan",
       "overview": "Insulated copper winding wire for motors and transformers.",
       "buyerGuide": "A thin enamel coating insulates adjacent turns of copper wire in a winding. Tell us the wire diameter, insulation requirements, application and order weight so our team can review your specification.",
-      "uses": ["Motors","Transformers","Refrigeration compressors"],
-      "nameVariants": ["Copper Enameled Wire", "Enameled copper wire"],
+      "uses": [
+        "Motors",
+        "Transformers",
+        "Refrigeration compressors"
+      ],
+      "nameVariants": [
+        "Copper Enameled Wire",
+        "Enameled copper wire"
+      ],
       "category": "products",
       "oldUrl": "/detail.php?id=Mg==",
       "summary": {
@@ -720,8 +795,13 @@
       "searchTitle": "Copper Strip Manufacturer in Pakistan",
       "overview": "Bare copper strip for flat conductors and electrical windings.",
       "buyerGuide": "Copper strip has a broad, flat profile. For a transformer winding or another electrical application, specify the strip width, thickness and quantity. Include any tolerance or edge requirements with your enquiry.",
-      "uses": ["Transformer windings","Flat conductors"],
-      "nameVariants": ["Bare copper strip"],
+      "uses": [
+        "Transformer windings",
+        "Flat conductors"
+      ],
+      "nameVariants": [
+        "Bare copper strip"
+      ],
       "category": "products",
       "oldUrl": "/detail.php?id=Mw==",
       "summary": {
@@ -745,7 +825,10 @@
       "searchTitle": "Bare Copper Wire Manufacturer in Pakistan",
       "overview": "Bare copper wire in a range of gauges for electrical conductors.",
       "buyerGuide": "Bare wire has an exposed copper surface. If your design needs insulation between turns, ask about enamelled winding wire. For a bare wire quote, include the gauge or diameter, the intended use and the required weight.",
-      "uses": ["Electrical conductors","Power"],
+      "uses": [
+        "Electrical conductors",
+        "Power"
+      ],
       "category": "products",
       "oldUrl": "/detail.php?id=NA==",
       "summary": {
@@ -769,7 +852,10 @@
       "searchTitle": "Copper Furnace & Melting in Gujranwala",
       "overview": "The furnace is where copper is melted for casting.",
       "buyerGuide": "At our Gujranwala works, melting prepares copper for casting. Contact the manufacturing team to discuss the material you need, its intended application and any quality requirements.",
-      "uses": ["Copper melting","Casting"],
+      "uses": [
+        "Copper melting",
+        "Casting"
+      ],
       "category": "raw-materials",
       "oldUrl": "/detail.php?id=NQ==",
       "summary": {
@@ -793,8 +879,13 @@
       "searchTitle": "Copper Ingot Manufacturer in Pakistan",
       "overview": "Cast copper ingots for remelting and further processing.",
       "buyerGuide": "Copper ingots provide solid feedstock for foundries. To discuss supply, include the copper grade you need, your preferred ingot weight, total order quantity and delivery destination.",
-      "uses": ["Remelting","Casting"],
-      "nameVariants": ["Copper Ingots"],
+      "uses": [
+        "Remelting",
+        "Casting"
+      ],
+      "nameVariants": [
+        "Copper Ingots"
+      ],
       "category": "raw-materials",
       "oldUrl": "/detail.php?id=Ng==",
       "summary": {
@@ -859,5 +950,233 @@
       "original": "Copyright Noshad Group of Companies . All Rights Reserved"
     },
     "footerAbout": "Uses the truncated About paragraph on the old site."
+  },
+  "media": {
+    "_note": "Editable images (see src/lib/media.ts). src empty = the standard photo; removed = hidden; an uploaded src overrides.",
+    "logo": {
+      "src": "",
+      "alt": "",
+      "removed": false,
+      "width": 0,
+      "height": 0
+    },
+    "library": {
+      "copper-bus-bar": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "copper-wire": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "copper-ingot": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "copper-strip": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "copper-furnace": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "enameled-copper-wire": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "stock": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "detail": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "ribbon": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "motor": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "portrait": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "rods": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "lab": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "pages": {
+      "about": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "team": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "ceo": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "products": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "manufacturing": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "services": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "careers": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "contact": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "home": {
+      "story": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "storyDetail": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "quality": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "steps": {
+      "furnace": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "ingot": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "drawing": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "enameling": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      },
+      "lab": {
+        "src": "",
+        "alt": "",
+        "removed": false,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "ceoPortrait": {
+      "src": "",
+      "alt": "",
+      "removed": false,
+      "width": 0,
+      "height": 0
+    }
   }
 }

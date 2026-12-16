@@ -40,3 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+
+# Local website publications
+/.site-content.json
+/.site-content.json.*.tmp
+/.uploads/

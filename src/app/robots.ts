@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const { siteUrl } = await loadSite();
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/myadmin/"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/myadmin/", "/admin"] },
     sitemap: `${siteUrl}/sitemap.xml`,
     host: siteUrl,
   };

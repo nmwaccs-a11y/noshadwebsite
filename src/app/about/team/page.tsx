@@ -1,10 +1,14 @@
 import { PageShell } from "@/components/page-shell";
 import { PageHero } from "@/components/sections/page-hero";
 import { Placeholder } from "@/components/ui/placeholder";
-import { content, site } from "@/lib/content";
+import { loadSite } from "@/lib/content-store";
 import { pageMetadata } from "@/lib/seo";
+import { uploadSrcSet } from "@/lib/media";
 
-export const metadata = pageMetadata(site.team.meta, "/about/team");
+export async function generateMetadata() {
+  const { site, company } = await loadSite();
+  return pageMetadata(site.team.meta, "/about/team", company.groupName);
+}
 
 const initials = (name: string) =>
   name
@@ -13,7 +17,8 @@ const initials = (name: string) =>
     .join("")
     .slice(0, 2);
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const { content, site } = await loadSite();
   const t = content.pages.team;
   return (
     <PageShell>
@@ -39,15 +44,36 @@ export default function TeamPage() {
                 style={{ "--ri": i % 3 } as React.CSSProperties}
                 className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-[28px] border border-line bg-ink-2 p-7 transition-colors duration-500 hover:border-copper/60"
               >
-                <span className="font-mono text-xs text-ash-dim">
+                <span className="relative z-10 font-mono text-xs text-ash-dim">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span
-                  aria-hidden
-                  className="absolute inset-0 grid place-items-center font-display text-[8rem] leading-none text-ink-3 transition-colors duration-700 group-hover:text-copper/30"
-                >
-                  {initials(m.name)}
-                </span>
+                {m.photo.src && !m.photo.removed ? (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- photo uploaded in /admin */}
+                    <img
+                      src={m.photo.src}
+                      srcSet={uploadSrcSet(m.photo.src)}
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      width={m.photo.width || 1200}
+                      height={m.photo.height || 1500}
+                      loading="lazy"
+                      decoding="async"
+                      alt={m.photo.alt || m.name}
+                      className="absolute inset-0 size-full object-cover"
+                    />
+                    <span
+                      aria-hidden
+                      className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"
+                    />
+                  </>
+                ) : (
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 grid place-items-center font-display text-[8rem] leading-none text-ink-3 transition-colors duration-700 group-hover:text-copper/30"
+                  >
+                    {initials(m.name)}
+                  </span>
+                )}
                 <div className="relative">
                   <h2 className="font-display text-4xl leading-none">{m.name}</h2>
                   <p className="mt-3 text-sm text-ash-dim">{m.role}</p>
