@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/nav/site-header";
 import { Cursor } from "@/components/cursor/cursor";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { Preloader } from "@/components/intro/preloader";
+import { PageCurtain } from "@/components/nav/page-curtain";
 import type { SiteContent } from "@/lib/content";
 
 export function PublicSite({ content, children }: { content: SiteContent; children: ReactNode }) {
@@ -26,6 +27,7 @@ export function PublicSite({ content, children }: { content: SiteContent; childr
         <SiteHeader />
         {children}
       </SmoothScroll>
+      <PageCurtain />
       <Cursor />
       <ScrollReveal />
     </WebsiteContent>
