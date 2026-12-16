@@ -19,7 +19,6 @@ export default async function HomePage() {
   return (
     <PageShell>
       <HomeHero />
-      <WireLine />
       <HomeStory />
       <ProductReel />
       <Marquee items={applications} label={site.home.marqueeLabel} />
